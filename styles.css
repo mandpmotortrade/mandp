@@ -84,33 +84,35 @@ body::after {
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: linear-gradient(135deg, #1ebd6e, #0f7a5c);
+  background: linear-gradient(135deg, #2fe07f, #12a05e 55%, #0b7a48);
   color: #fff;
   text-shadow: 0 1px 3px rgba(0,0,0,0.45);
   padding: 19px 42px;
   border-radius: 999px;
   text-decoration: none;
-  font-weight: 800; font-size: 1.12rem; letter-spacing: 0.4px;
+  font-weight: 800; font-size: 1.12rem; letter-spacing: 0.8px;
+  text-transform: uppercase;
   border: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(37,211,102,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  box-shadow: 0 10px 30px rgba(37,211,102,0.45), 0 0 0 1px rgba(255,255,255,0.15) inset, inset 0 1px 0 rgba(255,255,255,0.3);
   transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
 }
 .btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 34px rgba(37,211,102,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
-  filter: brightness(1.08);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(37,211,102,0.6), 0 0 24px rgba(37,211,102,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  filter: brightness(1.1);
 }
 .btn:active { transform: translateY(-1px); }
 .btn-ghost {
-  background: rgba(255,255,255,0.07); backdrop-filter: blur(8px);
-  border: 2px solid rgba(255,255,255,0.35); color: #fff;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, rgba(232,85,31,0.25), rgba(232,85,31,0.1));
+  backdrop-filter: blur(8px);
+  border: 2px solid var(--accent); color: #ffb894;
+  box-shadow: 0 6px 20px rgba(232,85,31,0.25);
 }
 .btn-ghost:hover {
-  border-color: #25d366; background: rgba(37,211,102,0.15);
-  color: #7dffb0; transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(37,211,102,0.3), 0 6px 20px rgba(0,0,0,0.25);
+  border-color: #ff9a5c; background: rgba(232,85,31,0.3);
+  color: #ffd9c2; transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(232,85,31,0.4), 0 0 20px rgba(232,85,31,0.3);
 }
 .btn-small { padding: 8px 20px; font-size: 0.9rem; }
 
@@ -168,7 +170,12 @@ body::after {
 }
 .lede { color: #e6e8eb; font-size: 1.25rem; margin-bottom: 20px; max-width: 560px; text-shadow: 0 1px 10px rgba(0,0,0,0.6); }
 .hero-actions { display: flex; gap: 12px; flex-wrap: nowrap; }
-.hero-actions .btn { padding: 13px 26px; font-size: 1rem; white-space: nowrap; }
+.hero-actions .btn { padding: 14px 28px; font-size: 1.05rem; white-space: nowrap; }
+.hero-actions .btn:not(.btn-ghost) { animation: cta-pulse 2.6s ease-in-out infinite; }
+@keyframes cta-pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.45); }
+  50% { box-shadow: 0 10px 30px rgba(37,211,102,0.55), 0 0 22px 4px rgba(37,211,102,0.35); }
+}
 .hero-trust {
   display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;
 }
