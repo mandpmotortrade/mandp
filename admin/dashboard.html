@@ -113,106 +113,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Layout */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-    @media (min-width: 1200px) {
-      .admin-grid {
-        grid-template-columns: 400px 1fr;
-      }
-    }
-
-    .admin-card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .admin-card h2 {
-      margin: 0 0 24px 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Form */
-    .form-group {
-      margin-bottom: 20px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 12px 16px;
-      background: var(--bg);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 8px;
-      color: var(--text);
-      font: inherit;
-      font-size: 0.95rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(232,85,31,0.15);
-    }
-    .form-group input::placeholder,
-    .form-group textarea::placeholder {
-      color: rgba(255,255,255,0.3);
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .btn-block {
-      width: 100%;
-      padding: 14px;
-      font-size: 1rem;
-      margin-top: 8px;
-      font-weight: 700;
-    }
-    .btn-small {
-      padding: 8px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    /* Checkboxes */
-    .checkbox-group {
-      display: flex;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-    .checkbox-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .checkbox-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-    }
-
     /* Vehicle Grid */
     .vehicle-grid {
       display: grid;
@@ -324,6 +224,200 @@
       letter-spacing: 0.5px;
     }
 
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(232,85,31,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232,85,31,0.4);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    .btn-danger {
+      background: rgba(239,68,68,0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.3);
+    }
+    .btn-danger:hover {
+      background: rgba(239,68,68,0.2);
+    }
+    .btn-edit {
+      background: rgba(59,130,246,0.1);
+      color: #3b82f6;
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+    .btn-edit:hover {
+      background: rgba(59,130,246,0.2);
+    }
+    .btn-small {
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+    .empty-state h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .empty-state p {
+      font-size: 0.95rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+    .modal-close:hover {
+      color: var(--accent);
+    }
+
+    /* Form in Modal */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,85,31,0.15);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    /* Checkboxes */
+    .checkbox-group {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
     /* Image Upload */
     .image-upload-area {
       border: 2px dashed rgba(255,255,255,0.2);
@@ -387,96 +481,9 @@
     .image-preview-item .remove-btn:hover {
       background: #ef4444;
     }
-    .image-url-input {
-      width: 100%;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-    }
-    .image-url-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      border: none;
-      text-decoration: none;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: white;
-      box-shadow: 0 4px 15px rgba(232,85,31,0.3);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(232,85,31,0.4);
-    }
-    .btn-secondary {
-      background: rgba(255,255,255,0.1);
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.15);
-    }
-    .btn-danger {
-      background: rgba(239,68,68,0.1);
-      color: #ef4444;
-      border: 1px solid rgba(239,68,68,0.3);
-    }
-    .btn-danger:hover {
-      background: rgba(239,68,68,0.2);
-    }
-    .btn-edit {
-      background: rgba(59,130,246,0.1);
-      color: #3b82f6;
-      border: 1px solid rgba(59,130,246,0.3);
-    }
-    .btn-edit:hover {
-      background: rgba(59,130,246,0.2);
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--muted);
-    }
-    .empty-state svg {
-      width: 80px;
-      height: 80px;
-      margin-bottom: 20px;
-      opacity: 0.3;
-    }
-    .empty-state h3 {
-      font-size: 1.3rem;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .empty-state p {
-      font-size: 0.95rem;
-    }
 
     /* Responsive */
     @media (max-width: 768px) {
-      .admin-grid {
-        grid-template-columns: 1fr;
-      }
       .form-row {
         grid-template-columns: 1fr;
       }
@@ -485,6 +492,13 @@
       }
       .vehicle-grid {
         grid-template-columns: 1fr;
+      }
+      .admin-nav {
+        gap: 4px;
+      }
+      .admin-nav a {
+        padding: 6px 10px;
+        font-size: 0.8rem;
       }
     }
   </style>
@@ -525,121 +539,127 @@
         </div>
       </div>
 
-      <!-- Add/Edit Vehicle Form -->
-      <div class="admin-grid">
-        <div class="admin-card">
-          <h2 id="formTitle">Add New Vehicle</h2>
-          <form id="vehicleForm">
-            <input type="hidden" id="vehicleId">
-            
-            <div class="form-group">
-              <label>Title *</label>
-              <input type="text" id="title" required placeholder="e.g. Mazda 2 2019">
-            </div>
-            
-            <div class="form-row">
-              <div class="form-group">
-                <label>Type *</label>
-                <select id="type" required>
-                  <option value="">Select...</option>
-                  <option value="Car">Car</option>
-                  <option value="Van">Van</option>
-                  <option value="Lorry">Lorry</option>
-                  <option value="Forklift">Forklift</option>
-                  <option value="Plant">Plant</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Year</label>
-                <input type="number" id="year" placeholder="2019">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Mileage</label>
-                <input type="number" id="mileage" placeholder="50000">
-              </div>
-              <div class="form-group">
-                <label>Price (£) *</label>
-                <input type="number" id="price" required placeholder="5000">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Status</label>
-                <select id="status">
-                  <option value="available">Available</option>
-                  <option value="sold">Sold</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Condition</label>
-                <select id="condition">
-                  <option value="">Select...</option>
-                  <option value="Excellent">Excellent</option>
-                  <option value="Good">Good</option>
-                  <option value="Fair">Fair</option>
-                  <option value="Poor">Poor</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Description</label>
-              <textarea id="description" rows="3" placeholder="Vehicle description..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label>Images</label>
-              <div class="image-upload-area">
-                <input type="file" id="imageUpload" accept="image/*" multiple>
-                <div class="image-upload-text">
-                  <strong>Click to upload</strong> or drag and drop images here
-                </div>
-              </div>
-              <div class="image-preview-grid" id="imagePreview"></div>
-              <textarea id="images" style="display: none;"></textarea>
-            </div>
-
-            <div class="form-group">
-              <label>Specs (JSON)</label>
-              <textarea id="specs" rows="3" placeholder='{"Engine": "1.5L", "Transmission": "Manual"}'></textarea>
-            </div>
-
-            <div class="checkbox-group">
-              <label class="checkbox-label">
-                <input type="checkbox" id="isFeatured"> Featured
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" id="isJustIn"> Just In
-              </label>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Add Vehicle</button>
-          </form>
+      <!-- Vehicle List -->
+      <div class="admin-card" id="vehicles">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <h2 style="margin: 0;">Vehicle Listings</h2>
+          <button class="btn btn-primary" onclick="openModal()">+ Add Vehicle</button>
         </div>
-
-        <!-- Vehicle List -->
-        <div class="admin-card" id="vehicles">
-          <h2>Vehicle Listings</h2>
-          <div class="vehicle-grid" id="vehicleGrid">
-            <div class="empty-state">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.3 1 12.1 1 13v3c0 .6.4 1 1 1h2"/>
-                <circle cx="7" cy="17" r="2"/>
-                <path d="M9 17h6"/>
-                <circle cx="17" cy="17" r="2"/>
-              </svg>
-              <h3>No vehicles yet</h3>
-              <p>Add your first vehicle using the form</p>
-            </div>
+        <div class="vehicle-grid" id="vehicleGrid">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.3 1 12.1 1 13v3c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+            <h3>No vehicles yet</h3>
+            <p>Click "Add Vehicle" to get started</p>
           </div>
         </div>
       </div>
     </div>
   </main>
+
+  <!-- Modal -->
+  <div class="modal" id="vehicleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Vehicle</h2>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <form id="vehicleForm">
+        <input type="hidden" id="vehicleId">
+        
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="title" required placeholder="e.g. Mazda 2 2019">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type *</label>
+            <select id="type" required>
+              <option value="">Select...</option>
+              <option value="Car">Car</option>
+              <option value="Van">Van</option>
+              <option value="Lorry">Lorry</option>
+              <option value="Forklift">Forklift</option>
+              <option value="Plant">Plant</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input type="number" id="year" placeholder="2019">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mileage</label>
+            <input type="number" id="mileage" placeholder="50000">
+          </div>
+          <div class="form-group">
+            <label>Price (£) *</label>
+            <input type="number" id="price" required placeholder="5000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Status</label>
+            <select id="status">
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Condition</label>
+            <select id="condition">
+              <option value="">Select...</option>
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Poor">Poor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="description" rows="3" placeholder="Vehicle description..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Images</label>
+          <div class="image-upload-area">
+            <input type="file" id="imageUpload" accept="image/*" multiple>
+            <div class="image-upload-text">
+              <strong>Click to upload</strong> or drag and drop images here
+            </div>
+          </div>
+          <div class="image-preview-grid" id="imagePreview"></div>
+          <textarea id="images" style="display: none;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Specs (JSON)</label>
+          <textarea id="specs" rows="3" placeholder='{"Engine": "1.5L", "Transmission": "Manual"}'></textarea>
+        </div>
+
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="isFeatured"> Featured
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="isJustIn"> Just In
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Add Vehicle</button>
+      </form>
+    </div>
+  </div>
 
   <script src="../js/admin.js"></script>
   <script>
@@ -650,6 +670,24 @@
 
     let vehicles = [];
     let imageUrls = [];
+
+    // Modal functions
+    function openModal() {
+      document.getElementById('vehicleModal').classList.add('active');
+      document.getElementById('modalTitle').textContent = 'Add New Vehicle';
+      document.getElementById('submitBtn').textContent = 'Add Vehicle';
+      document.getElementById('vehicleId').value = '';
+      imageUrls = [];
+      updateImagePreview();
+    }
+
+    function closeModal() {
+      document.getElementById('vehicleModal').classList.remove('active');
+      document.getElementById('vehicleForm').reset();
+      document.getElementById('vehicleId').value = '';
+      imageUrls = [];
+      updateImagePreview();
+    }
 
     // Load vehicles
     async function loadVehicles() {
@@ -679,7 +717,7 @@
               <circle cx="17" cy="17" r="2"/>
             </svg>
             <h3>No vehicles yet</h3>
-            <p>Add your first vehicle using the form</p>
+            <p>Click "Add Vehicle" to get started</p>
           </div>
         `;
         return;
@@ -707,8 +745,8 @@
               </div>
               <div class="vehicle-card-price">£${vehicle.price ? vehicle.price.toLocaleString() : 'N/A'}</div>
               <div class="vehicle-card-actions">
-                <button class="btn btn-edit" onclick="editVehicle(${vehicle.id})">Edit</button>
-                <button class="btn btn-danger" onclick="deleteVehicle(${vehicle.id})">Delete</button>
+                <button class="btn btn-edit btn-small" onclick="editVehicle(${vehicle.id})">Edit</button>
+                <button class="btn btn-danger btn-small" onclick="deleteVehicle(${vehicle.id})">Delete</button>
               </div>
             </div>
           </div>
@@ -786,8 +824,6 @@
       });
     });
 
-    // Image URL input removed - only file upload supported
-
     // Edit vehicle
     function editVehicle(id) {
       const vehicle = vehicles.find(v => v.id === id);
@@ -812,9 +848,9 @@
       document.getElementById('isFeatured').checked = vehicle.is_featured || false;
       document.getElementById('isJustIn').checked = vehicle.is_just_in || false;
 
-      document.getElementById('formTitle').textContent = 'Edit Vehicle';
+      document.getElementById('modalTitle').textContent = 'Edit Vehicle';
       document.getElementById('submitBtn').textContent = 'Update Vehicle';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('vehicleModal').classList.add('active');
     }
 
     // Delete vehicle
@@ -864,17 +900,17 @@
       }
 
       if (result) {
-        // Reset form
-        document.getElementById('vehicleForm').reset();
-        document.getElementById('vehicleId').value = '';
-        document.getElementById('formTitle').textContent = 'Add New Vehicle';
-        document.getElementById('submitBtn').textContent = 'Add Vehicle';
-        imageUrls = [];
-        updateImagePreview();
-        document.getElementById('images').value = '[]';
+        closeModal();
         loadVehicles();
       } else {
         alert('Failed to save vehicle');
+      }
+    });
+
+    // Close modal on outside click
+    document.getElementById('vehicleModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('vehicleModal')) {
+        closeModal();
       }
     });
 
