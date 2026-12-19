@@ -81,6 +81,51 @@ body::after {
 .nav-links a:not(.btn):hover::after,
 .nav-links a:not(.btn).active::after { right: 0; }
 
+/* Motors dropdown */
+.nav-dropdown { position: relative; }
+.nav-parent {
+  color: #fff; text-decoration: none;
+  font-family: "Archivo Black", "Inter", sans-serif;
+  font-size: 0.92rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 1px;
+  cursor: default;
+  padding: 6px 2px;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.nav-parent::after { content: '▾'; font-size: 0.7em; color: var(--accent); }
+.dropdown-menu {
+  display: none;
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  min-width: 170px;
+  background: var(--bg-2);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 8px;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+  z-index: 100;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu { display: flex; }
+.dropdown-menu a {
+  color: var(--muted); text-decoration: none;
+  font-family: "Archivo Black", "Inter", sans-serif;
+  font-size: 0.82rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 10px 14px; border-radius: 8px;
+  white-space: nowrap;
+}
+.dropdown-menu a:hover { color: #fff; background: rgba(232,85,31,0.15); }
+@media (max-width: 800px) {
+  .dropdown-menu {
+    display: flex; position: static; transform: none;
+    background: transparent; border: none; box-shadow: none;
+    padding: 0 0 0 14px; margin-top: 4px;
+  }
+  .dropdown-menu a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+}
+
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
