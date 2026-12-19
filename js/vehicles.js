@@ -2,7 +2,7 @@
 // SUPABASE_URL and SUPABASE_ANON_KEY are defined in supabase.js
 
 // Detect vehicle type page: /cars /vans /lorries /caravans or ?type=Car
-const TYPE_PAGES = { '/cars': 'Car', '/vans': 'Van', '/lorries': 'Lorry', '/caravans': 'Caravan' };
+const TYPE_PAGES = { '/cars': 'Car', '/vans': 'Van', '/lorries': 'Lorry', '/caravans': 'Caravan', '/plant': 'Plant' };
 const cleanPath = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 const pageType = TYPE_PAGES[cleanPath] || new URLSearchParams(location.search).get('type') || null;
 const pageLabel = pageType ? pageType + 's' : null;

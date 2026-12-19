@@ -27,6 +27,10 @@
     {
       "source": "/caravans",
       "destination": "/browse.html"
+    },
+    {
+      "source": "/plant",
+      "destination": "/browse.html"
     }
   ]
 }
