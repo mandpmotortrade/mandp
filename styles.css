@@ -279,7 +279,7 @@ body::after {
 
 /* Sections */
 .divider {
-  width: 64px; height: 4px; border-radius: 4px;
+  width: 320px; height: 6px; border-radius: 4px;
   background: linear-gradient(90deg, var(--accent), #f5844f);
   margin-bottom: 18px;
 }
