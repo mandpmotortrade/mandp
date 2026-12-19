@@ -1,6 +1,5 @@
 // Vehicle display functionality for main site
-const SUPABASE_URL = 'https://ikbygpiijppmynbpnqat.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_S4HdinvGCqaVEUkp45VqlQ_UZkLUGA6';
+// SUPABASE_URL and SUPABASE_ANON_KEY are defined in supabase.js
 
 async function loadVehicles() {
   try {
