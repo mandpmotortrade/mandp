@@ -3,7 +3,7 @@
 
 async function loadVehicles() {
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/vehicles?status=eq.available&order=is_featured.desc,created_at.desc`, {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/vehicles?order=is_featured.desc,created_at.desc`, {
       headers: {
         'apikey': SUPABASE_ANON_KEY,
         'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
