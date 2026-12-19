@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M&P Motor Trade — Buy & Sell Vehicles</title>
+  <meta name="description" content="M&P Motor Trade — we buy and sell cars, vans, forklifts, plant and commercial vehicles. Domestic and commercial.">
+  <meta property="og:title" content="M&P Motor Trade — Buy & Sell Vehicles">
+  <meta property="og:description" content="Cars, vans, forklifts, plant and lorries — domestic and commercial. Honest prices, straightforward paperwork.">
+  <meta property="og:image" content="logo.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-label="M&P Motor Trade">
+          <rect width="48" height="48" rx="12" fill="#22262e"/>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#e8551f" stroke-opacity="0.5" stroke-width="1.5"/>
+          <text x="24" y="30" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="19" fill="#e8551f">M&amp;P</text>
+        </svg>
+        <span class="brand-name">MOTOR TRADE</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#stock">Stock</a>
+        <a href="#services">What We Do</a>
+        <a href="#about">About</a>
+        <a href="#sell">Sell Your Car</a>
+        <a href="#contact" class="btn btn-small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Drive away in <span>something better.</span></h1>
+        <p class="lede">Quality used cars, vans, plant and commercial vehicles — bought and sold at honest prices, with full paperwork and zero hassle.</p>
+        <div class="hero-actions">
+          <a href="#stock" class="btn">View Vehicles</a>
+          <a href="#sell" class="btn btn-ghost">Sell Your Vehicle</a>
+        </div>
+        <div class="hero-trust">
+          <span>Honest prices</span>
+          <span>Fast sales</span>
+          <span>Domestic &amp; commercial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="divider"></div>
+      <h2>What We Buy &amp; Sell</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.3 1 12.1 1 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div>
+          <h3>Cars</h3>
+          <p>Domestic vehicles bought and sold at fair, honest prices.</p>
+          <span class="card-arrow">→</span>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
+          <h3>Vans &amp; Lorries</h3>
+          <p>Commercial vans and trucks — worked vehicles and work-ready stock.</p>
+          <span class="card-arrow">→</span>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></div>
+          <h3>Plant &amp; Forklifts</h3>
+          <p>Earthmoving plant, forklifts and industrial equipment bought and sold.</p>
+          <span class="card-arrow">→</span>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+          <h3>Vehicle Valuations</h3>
+          <p>Free, accurate valuations so you know what your vehicle is really worth.</p>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+      <div class="divider divider-center"></div>
+    </div>
+  </section>
+
+  <section class="stock" id="stock">
+    <div class="container">
+      <h2>Vehicles For Sale</h2>
+      <div class="stock-grid">
+        <div class="stock-card featured">
+          <div class="stock-img"><span class="just-in-badge">JUST IN</span><img src="stock/mazda2/img4.jpg" alt="Mazda 2" loading="lazy"><span class="photo-count">4 photos</span></div>
+          <div class="thumb-strip" data-vehicle="Mazda 2"><img src="stock/mazda2/img1.jpg" alt="Mazda 2 photo 1" loading="lazy" data-idx="0"><img src="stock/mazda2/img2.jpg" alt="Mazda 2 photo 2" loading="lazy" data-idx="1"><img src="stock/mazda2/img3.jpg" alt="Mazda 2 photo 3" loading="lazy" data-idx="2"><img src="stock/mazda2/img4.jpg" alt="Mazda 2 photo 4" loading="lazy" data-idx="3"></div>
+          <div class="stock-body">
+            <h3>Mazda 2</h3>
+            <div class="spec-chips"><span class="chip">Hatchback</span><span class="chip">79,000 miles</span><span class="chip chip-accent">Full logbook</span></div>
+            <div class="stock-foot"><strong>£1,095</strong><a class="btn btn-small" target="_blank" rel="noopener" href="https://wa.me/27000000000?text=Hello%2C%20I%20am%20interested%20in%20the%20Mazda%202"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.9c0 5.45-4.43 9.87-9.88 9.87m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.4"/></svg>I want this</a></div>
+          </div>
+        </div>
+        <div class="stock-card featured">
+          <div class="stock-img"><img src="stock/astra2011/img7.jpg" alt="Vauxhall Astra 2011" loading="lazy"><span class="photo-count">7 photos</span></div>
+          <div class="thumb-strip" data-vehicle="Vauxhall Astra 2011"><img src="stock/astra2011/img1.jpg" alt="Vauxhall Astra 2011 photo 1" loading="lazy" data-idx="0"><img src="stock/astra2011/img2.jpg" alt="Vauxhall Astra 2011 photo 2" loading="lazy" data-idx="1"><img src="stock/astra2011/img3.jpg" alt="Vauxhall Astra 2011 photo 3" loading="lazy" data-idx="2"><img src="stock/astra2011/img4.jpg" alt="Vauxhall Astra 2011 photo 4" loading="lazy" data-idx="3"><img src="stock/astra2011/img5.jpg" alt="Vauxhall Astra 2011 photo 5" loading="lazy" data-idx="4"><img src="stock/astra2011/img6.jpg" alt="Vauxhall Astra 2011 photo 6" loading="lazy" data-idx="5"><img src="stock/astra2011/img7.jpg" alt="Vauxhall Astra 2011 photo 7" loading="lazy" data-idx="6"></div>
+          <div class="stock-body">
+            <h3>Vauxhall Astra 2011</h3>
+            <div class="spec-chips"><span class="chip">Hatchback</span><span class="chip">131,000 miles</span><span class="chip chip-accent">Full logbook</span></div>
+            <div class="stock-foot"><strong>£1,195</strong><a class="btn btn-small" target="_blank" rel="noopener" href="https://wa.me/27000000000?text=Hello%2C%20I%20am%20interested%20in%20the%20Vauxhall%20Astra%202011"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.9c0 5.45-4.43 9.87-9.88 9.87m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.4"/></svg>I want this</a></div>
+          </div>
+        </div>
+        <div class="stock-card sold">
+          <div class="stock-img"><span class="sold-ribbon">SOLD</span><img src="stock/megane/img1.jpg" alt="Renault Megane" loading="lazy"></div>
+          <div class="stock-body">
+            <h3>Renault Megane <span class="sold-badge">SOLD</span></h3>
+            <div class="spec-chips"><span class="chip">Hatchback</span></div>
+            <div class="stock-foot"><strong>Sold</strong></div>
+          </div>
+        </div>
+        <div class="stock-card sold">
+          <div class="stock-img"><span class="sold-ribbon">SOLD</span><img src="stock/astra/img1.jpg?v=2" alt="Vauxhall Astra" loading="lazy"></div>
+          <div class="stock-body">
+            <h3>Vauxhall Astra <span class="sold-badge">SOLD</span></h3>
+            <div class="spec-chips"><span class="chip">Hatchback</span></div>
+            <div class="stock-foot"><strong>Sold</strong></div>
+          </div>
+        </div>
+        <div class="stock-card sold">
+          <div class="stock-img"><span class="sold-ribbon">SOLD</span><img src="stock/corsa/img1.jpg" alt="Vauxhall Corsa" loading="lazy"></div>
+          <div class="stock-body">
+            <h3>Vauxhall Corsa <span class="sold-badge">SOLD</span></h3>
+            <div class="spec-chips"><span class="chip">Hatchback</span></div>
+            <div class="stock-foot"><strong>Sold</strong></div>
+          </div>
+        </div>
+      </div>
+      <p class="stock-note">Don't see what you're looking for? <a href="#contact">Contact us</a> — we source vehicles too.</p>
+    </div>
+  </section>
+
+  <section class="sell" id="sell">
+    <div class="container">
+      <div class="divider"></div>
+      <h2>Get a Quote for Your Vehicle</h2>
+      <p class="section-sub">Tell us what you've got and we'll come back with a fair offer. No obligation — usually within 24 hours.</p>
+      <form class="sell-form" id="sellForm">
+        <div class="form-row">
+          <label>Your Name<input type="text" name="name" required placeholder="John Smith"></label>
+          <label>Phone<input type="tel" name="phone" required placeholder="+44 ..."></label>
+        </div>
+        <div class="form-row">
+          <label>Vehicle Type
+            <select name="type" required>
+              <option value="">Select...</option>
+              <option>Car</option>
+              <option>Van</option>
+              <option>Lorry / Truck</option>
+              <option>Forklift</option>
+              <option>Plant / Earthmoving</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Year / Make / Model<input type="text" name="vehicle" placeholder="e.g. 2015 Ford Focus"></label>
+        </div>
+        <label>Condition / Details<textarea name="details" rows="4" placeholder="Mileage, condition, any issues..."></textarea></label>
+        <button type="submit" class="btn btn-block">Request Valuation</button>
+        <p class="form-msg" id="formMsg"></p>
+        <p class="form-alt">Prefer a quick chat? <a href="https://wa.me/27000000000" target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div>
+        <div class="divider"></div>
+        <h2>Honest vehicle dealing</h2>
+        <p>M&amp;P Motor Trade keeps it simple: no games, no hidden fees, no pressure. We buy and sell vehicles — cars, vans, plant, forklifts and commercial machinery — the fair way, with transparent pricing and straightforward paperwork.</p>
+        <p>Domestic or commercial, big or small — if it's a vehicle, we've likely seen it before.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><strong>5+</strong><span>Years experience</span></div>
+        <div class="stat"><strong>1,000+</strong><span>Vehicles traded</span></div>
+        <div class="stat"><strong>100%</strong><span>Honest pricing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <div class="divider"></div>
+        <h2>Buy or Sell Today</h2>
+        <p>Call or message us for a valuation, to browse stock, or to arrange a viewing.</p>
+      </div>
+      <div class="contact-details">
+        <a href="tel:+27000000000" class="contact-item">📞 <span>+27 00 000 0000</span></a>
+        <a href="mailto:hello@mandpmotortrade.com" class="contact-item">✉️ <span>hello@mandpmotortrade.com</span></a>
+        <div class="contact-item">📍 <span>M&amp;P Motor Trade, Your Town</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">M<span>&amp;</span>P</span>
+        <div>
+          <strong>M&amp;P Motor Trade</strong>
+          <p>Buy &amp; sell vehicles — domestic &amp; commercial.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#stock">Vehicles For Sale</a>
+        <a href="#sell">Get a Quote</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <a href="tel:+27000000000">+27 00 000 0000</a>
+        <a href="https://wa.me/27000000000" target="_blank" rel="noopener">WhatsApp Us</a>
+        <span>M&amp;P Motor Trade, Your Town</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 M&amp;P Motor Trade. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" aria-label="Previous">&#10094;</button>
+    <img id="lbImg" src="" alt="Vehicle photo">
+    <button class="lb-nav lb-next" aria-label="Next">&#10095;</button>
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/27000000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.9c0 5.45-4.43 9.87-9.88 9.87m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.4"/></svg>
+    <span>Chat with us</span>
+  </a>
+
+  <script>
+    // ===== GSAP scroll animations =====
+    if (typeof gsap !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.card, .stock-card, .stat, .contact-item')
+        .forEach(el => {
+          gsap.from(el, {
+            y: 36, opacity: 0, duration: 0.7, ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+          });
+        });
+      gsap.from('.sell-form', {
+        y: 40, opacity: 0, duration: 0.8, ease: 'power2.out',
+        scrollTrigger: { trigger: '.sell-form', start: 'top 88%', once: true }
+      });
+
+      // Scroll progress bar
+      gsap.to('#progressBar', {
+        scaleX: 1, ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.3 }
+      });
+
+      // Section headings reveal
+      gsap.utils.toArray('section h2').forEach(h => {
+        const div = h.previousElementSibling;
+        const tween = { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out',
+          scrollTrigger: { trigger: h, start: 'top 88%', once: true } };
+        if (div && div.classList.contains('divider')) {
+          gsap.from(div, { scaleX: 0, transformOrigin: 'left', duration: 0.6, ease: 'power2.out',
+            scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+        }
+        gsap.from(h, tween);
+      });
+
+      // Stat counters
+      document.querySelectorAll('.stat strong').forEach(el => {
+        const raw = el.textContent.trim();
+        const match = raw.match(/[\d,]+/);
+        if (!match) return;
+        const target = parseInt(match[0].replace(/,/g, ''));
+        const suffix = raw.replace(match[0], '');
+        const obj = { v: 0 };
+        gsap.to(obj, {
+          v: target, duration: 1.4, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          onUpdate: () => {
+            el.textContent = Math.round(obj.v).toLocaleString('en-US') + suffix;
+          }
+        });
+      });
+
+      // Hero parallax
+      gsap.to('.hero', {
+        backgroundPositionY: '20%', ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+      gsap.to('.hero-text', {
+        y: -60, opacity: 0.15, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
+
+    // Scroll-spy: highlight active nav link
+    const navMap = {};
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+      const id = a.getAttribute('href');
+      if (id.length > 1 && document.querySelector(id)) navMap[id] = a;
+    });
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting && navMap['#' + en.target.id]) {
+          document.querySelectorAll('.nav-links a.active').forEach(x => x.classList.remove('active'));
+          navMap['#' + en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(navMap).forEach(sel => spy.observe(document.querySelector(sel)));
+
+    // Mobile nav toggle
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Photo gallery per listing
+    const listingPhotos = {
+      'Mazda 2': ['img1','img2','img3','img4'].map(n => `stock/mazda2/${n}.jpg`),
+      'Vauxhall Astra 2011': ['img1','img2','img3','img4','img5','img6','img7'].map(n => `stock/astra2011/${n}.jpg`),
+      'Renault Megane': ['stock/megane/img1.jpg'],
+      'Vauxhall Astra': ['stock/astra/img1.jpg'],
+      'Vauxhall Corsa': ['stock/corsa/img1.jpg']
+    };
+    let lbList = [], lbIndex = 0, lbName = '';
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCaption');
+
+    function openLb(name, idx) {
+      lbList = listingPhotos[name] || [];
+      if (!lbList.length) return;
+      lbName = name; lbIndex = idx || 0;
+      showLb();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function showLb() {
+      lbImg.src = lbList[lbIndex];
+      lbCap.textContent = `${lbName} — ${lbIndex + 1} / ${lbList.length}`;
+    }
+    function closeLb() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.stock-img').forEach(el => {
+      el.style.cursor = 'zoom-in';
+      el.addEventListener('click', () => {
+        const name = el.closest('.stock-card').querySelector('h3').childNodes[0].textContent.trim();
+        openLb(name);
+      });
+    });
+    document.querySelectorAll('.thumb-strip img').forEach(img => {
+      img.addEventListener('click', () => {
+        openLb(img.closest('.thumb-strip').dataset.vehicle, parseInt(img.dataset.idx));
+      });
+    });
+    document.querySelector('.lb-close').onclick = closeLb;
+    document.querySelector('.lb-prev').onclick = () => { lbIndex = (lbIndex - 1 + lbList.length) % lbList.length; showLb(); };
+    document.querySelector('.lb-next').onclick = () => { lbIndex = (lbIndex + 1) % lbList.length; showLb(); };
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') document.querySelector('.lb-prev').click();
+      if (e.key === 'ArrowRight') document.querySelector('.lb-next').click();
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const el = document.querySelector(a.getAttribute('href'));
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Sell form → opens WhatsApp with enquiry
+    document.getElementById('sellForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      const msg = `Hi M&P Motor Trade! I'd like a valuation.\n\nName: ${f.name.value}\nPhone: ${f.phone.value}\nType: ${f.type.value}\nVehicle: ${f.vehicle.value}\n\nDetails:\n${f.details.value}`;
+      window.open(`https://wa.me/27000000000?text=${encodeURIComponent(msg)}`, '_blank');
+      document.getElementById('formMsg').textContent = 'Opening WhatsApp — hit send to submit your request.';
+    });
+  </script>
+</body>
+</html>
