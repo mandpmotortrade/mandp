@@ -958,20 +958,48 @@
       document.getElementById('images').value = JSON.stringify(imageUrls);
     }
 
-    // File upload handler
-    document.getElementById('imageUpload').addEventListener('change', function(e) {
-      const files = e.target.files;
-      
-      Array.from(files).forEach(file => {
+    // Compress image: resize to max 1400px and re-encode as JPEG ~80%
+    function compressImage(file) {
+      return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = function(e) {
-          imageUrls.push(e.target.result);
-          updateImagePreview();
-          document.getElementById('images').value = JSON.stringify(imageUrls);
+          const img = new Image();
+          img.onload = function() {
+            const maxDim = 1400;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = maxDim / Math.max(width, height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => resolve(e.target.result);
+          img.src = e.target.result;
         };
+        reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
       });
-      
+    }
+
+    function addImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      compressImage(file).then(dataUrl => {
+        if (dataUrl) {
+          imageUrls.push(dataUrl);
+          updateImagePreview();
+          document.getElementById('images').value = JSON.stringify(imageUrls);
+        }
+      });
+    }
+
+    // File upload handler
+    document.getElementById('imageUpload').addEventListener('change', function(e) {
+      Array.from(e.target.files).forEach(addImageFile);
       e.target.value = '';
     });
 
@@ -991,17 +1019,7 @@
       e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
       
       const files = e.dataTransfer.files;
-      Array.from(files).forEach(file => {
-        if (file.type.startsWith('image/')) {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            imageUrls.push(e.target.result);
-            updateImagePreview();
-            document.getElementById('images').value = JSON.stringify(imageUrls);
-          };
-          reader.readAsDataURL(file);
-        }
-      });
+      Array.from(files).forEach(addImageFile);
     });
 
     // Edit vehicle
