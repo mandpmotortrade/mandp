@@ -8,7 +8,7 @@ function checkAuth() {
   const username = localStorage.getItem('admin_username');
   
   if (!token || !username) {
-    window.location.href = 'admin.html';
+    window.location.href = 'index.html';
     return false;
   }
   
@@ -30,7 +30,7 @@ async function login(username, password) {
     if (data && data.length > 0) {
       localStorage.setItem('admin_token', 'authenticated');
       localStorage.setItem('admin_username', username);
-      window.location.href = 'admin-dashboard.html';
+      window.location.href = 'dashboard.html';
       return true;
     } else {
       return false;
