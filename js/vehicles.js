@@ -49,9 +49,10 @@ function renderVehicles(vehicles) {
 
     // Build spec chips
     let specChips = '';
-    if (vehicle.type) specChips += `<span class="chip">${vehicle.type}</span>`;
-    if (vehicle.mileage) specChips += `<span class="chip">${vehicle.mileage.toLocaleString()} miles</span>`;
-    if (vehicle.condition) specChips += `<span class="chip chip-accent">${vehicle.condition}</span>`;
+    if (vehicle.type) specChips += `<span class="chip chip-type">${vehicle.type}</span>`;
+    if (vehicle.mileage) specChips += `<span class="chip chip-miles">${vehicle.mileage.toLocaleString()} miles</span>`;
+    if (vehicle.year) specChips += `<span class="chip chip-year">${vehicle.year}</span>`;
+    if (vehicle.condition) specChips += `<span class="chip chip-cond">${vehicle.condition}</span>`;
 
     // Build image HTML
     let imageHtml = '';

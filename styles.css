@@ -485,6 +485,22 @@ a.contact-item:hover { border-color: var(--accent); }
   background: rgba(232,85,31,0.15); border-color: rgba(232,85,31,0.4);
   color: #f79a80;
 }
+.chip-type {
+  background: rgba(232,85,31,0.18); border-color: rgba(232,85,31,0.5);
+  color: #ffb27a;
+}
+.chip-miles {
+  background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.4);
+  color: #93c5fd;
+}
+.chip-year {
+  background: rgba(168,85,247,0.15); border-color: rgba(168,85,247,0.4);
+  color: #d8b4fe;
+}
+.chip-cond {
+  background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.4);
+  color: #86efac;
+}
 .avail-badge { display: none; }
 .stock-foot {
   display: flex; align-items: center; justify-content: space-between;
