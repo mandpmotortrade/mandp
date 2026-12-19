@@ -58,7 +58,7 @@ function renderVehicles(vehicles) {
     stockGrid.innerHTML = `
       <div class="stock-card">
         <div class="stock-body">
-          <p>No vehicles available at the moment. Check back soon!</p>
+          <p>${pageLabel ? `No ${pageLabel.toLowerCase()} available at the moment. Check back soon!` : 'No vehicles available at the moment. Check back soon!'}</p>
         </div>
       </div>
     `;
