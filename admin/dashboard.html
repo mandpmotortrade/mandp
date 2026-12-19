@@ -654,9 +654,16 @@
 
     // Load vehicles
     async function loadVehicles() {
-      vehicles = await vehicleAPI.getVehicles();
-      renderVehicles();
-      updateStats();
+      console.log('Loading vehicles...');
+      try {
+        vehicles = await vehicleAPI.getVehicles();
+        console.log('Vehicles loaded:', vehicles);
+        renderVehicles();
+        updateStats();
+      } catch (error) {
+        console.error('Error loading vehicles:', error);
+        document.getElementById('vehicleGrid').innerHTML = '<p style="color: #ef4444;">Error loading vehicles. Check console for details.</p>';
+      }
     }
 
     // Render vehicle list
