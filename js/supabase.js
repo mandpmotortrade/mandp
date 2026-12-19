@@ -33,6 +33,50 @@ async function submitToSupabase(formData) {
   }
 }
 
+// Site settings (WhatsApp number, phone, etc.) managed from admin
+window.SITE_SETTINGS = {
+  whatsapp_number: '27000000000',
+  phone_number: '+27 00 000 0000',
+  business_name: 'M&P Motor Trade'
+};
+
+async function loadSiteSettings() {
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/site_settings?select=key,value`, {
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+      }
+    });
+    if (!response.ok) return;
+    const rows = await response.json();
+    rows.forEach(r => { window.SITE_SETTINGS[r.key] = r.value; });
+    applySiteSettings();
+  } catch (e) {
+    console.error('Settings load error:', e);
+  }
+}
+
+function waNumber() {
+  return (window.SITE_SETTINGS.whatsapp_number || '27000000000').replace(/\D/g, '');
+}
+
+function applySiteSettings() {
+  const wa = waNumber();
+  const phone = window.SITE_SETTINGS.phone_number || '';
+  const telDigits = phone.replace(/[^\d+]/g, '');
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+    const text = a.href.includes('text=') ? a.href.split('text=')[1] : '';
+    a.href = `https://wa.me/${wa}${text ? '?text=' + text : ''}`;
+  });
+  document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+    a.href = `tel:${telDigits}`;
+  });
+}
+
+document.addEventListener('DOMContentLoaded', loadSiteSettings);
+
 // Form submission handler
 document.getElementById('sellForm').addEventListener('submit', async (e) => {
   e.preventDefault();

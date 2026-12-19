@@ -359,7 +359,8 @@
       e.preventDefault();
       const f = e.target;
       const msg = `Hi M&P Motor Trade! I'd like a valuation.\n\nName: ${f.name.value}\nPhone: ${f.phone.value}\nType: ${f.type.value}\nVehicle: ${f.vehicle.value}\n\nDetails:\n${f.details.value}`;
-      window.open(`https://wa.me/27000000000?text=${encodeURIComponent(msg)}`, '_blank');
+      const wa = (typeof waNumber === 'function' ? waNumber() : '27000000000');
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
       document.getElementById('formMsg').textContent = 'Opening WhatsApp — hit send to submit your request.';
     });
   </script>
