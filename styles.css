@@ -121,7 +121,8 @@ body::after {
   .dropdown-menu {
     display: flex; position: static; transform: none;
     background: transparent; border: none; box-shadow: none;
-    padding: 0 0 0 14px; margin-top: 4px;
+    padding: 0 0 0 22px; margin: 6px 0 10px 4px;
+    border-left: 2px solid rgba(232,85,31,0.4);
   }
   .dropdown-menu a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
 }
