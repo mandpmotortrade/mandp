@@ -113,6 +113,48 @@
       letter-spacing: 0.5px;
     }
 
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .filter-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-select {
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .filter-count {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-left: auto;
+    }
+
     /* Vehicle Grid */
     .vehicle-grid {
       display: grid;
@@ -588,6 +630,20 @@
           <h2 style="margin: 0;">Vehicle Listings</h2>
           <button class="btn btn-primary" onclick="openModal()">+ Add Vehicle</button>
         </div>
+        <div class="filter-bar">
+          <button class="filter-pill active" data-status="all" onclick="setStatusFilter('all')">All</button>
+          <button class="filter-pill" data-status="available" onclick="setStatusFilter('available')">Available</button>
+          <button class="filter-pill" data-status="sold" onclick="setStatusFilter('sold')">Sold</button>
+          <select class="filter-select" id="typeFilter" onchange="setTypeFilter(this.value)">
+            <option value="all">All Types</option>
+            <option value="Car">Cars</option>
+            <option value="Van">Vans</option>
+            <option value="Lorry">Lorries</option>
+            <option value="Forklift">Forklifts</option>
+            <option value="Plant">Plant</option>
+          </select>
+          <span class="filter-count" id="filterCount"></span>
+        </div>
         <div class="vehicle-grid" id="vehicleGrid">
           <div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -745,6 +801,35 @@
 
     let vehicles = [];
     let imageUrls = [];
+    let statusFilter = 'all';
+    let typeFilter = 'all';
+
+    function getFilteredVehicles() {
+      let list = vehicles.filter(v => {
+        if (statusFilter !== 'all' && v.status !== statusFilter) return false;
+        if (typeFilter !== 'all' && v.type !== typeFilter) return false;
+        return true;
+      });
+      // Available first, then sold; newest first within each group
+      list.sort((a, b) => {
+        if (a.status !== b.status) return a.status === 'available' ? -1 : 1;
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
+      return list;
+    }
+
+    function setStatusFilter(status) {
+      statusFilter = status;
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.status === status);
+      });
+      renderVehicles();
+    }
+
+    function setTypeFilter(type) {
+      typeFilter = type;
+      renderVehicles();
+    }
 
     // Modal functions
     function openModal() {
@@ -781,8 +866,10 @@
     // Render vehicle list
     function renderVehicles() {
       const vehicleGrid = document.getElementById('vehicleGrid');
-      
-      if (vehicles.length === 0) {
+      const filtered = getFilteredVehicles();
+      document.getElementById('filterCount').textContent = `${filtered.length} of ${vehicles.length} shown`;
+
+      if (filtered.length === 0) {
         vehicleGrid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -791,14 +878,14 @@
               <path d="M9 17h6"/>
               <circle cx="17" cy="17" r="2"/>
             </svg>
-            <h3>No vehicles yet</h3>
-            <p>Click "Add Vehicle" to get started</p>
+            <h3>${vehicles.length === 0 ? 'No vehicles yet' : 'No vehicles match this filter'}</h3>
+            <p>${vehicles.length === 0 ? 'Click "Add Vehicle" to get started' : 'Try a different filter'}</p>
           </div>
         `;
         return;
       }
 
-      vehicleGrid.innerHTML = vehicles.map(vehicle => {
+      vehicleGrid.innerHTML = filtered.map(vehicle => {
         const images = vehicle.images || [];
         const mainImage = images[0] || '../logo.jpg';
         const statusBadge = vehicle.status === 'sold' 
