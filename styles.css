@@ -323,9 +323,11 @@ a.contact-item:hover { border-color: var(--accent); }
 /* Stock */
 .stock { background: var(--bg-2); }
 .stock-grid {
-  display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px; margin-top: 40px;
 }
-.stock-card { flex: 1 1 300px; min-width: 0; }
+.stock-card { min-width: 0; }
 .stock-card {
   position: relative;
   background-color: var(--card);
@@ -391,11 +393,12 @@ a.contact-item:hover { border-color: var(--accent); }
 .sold-ribbon {
   position: absolute; top: 20px; right: -42px; z-index: 3;
   width: 150px; text-align: center;
-  background: #2c3038; color: #e8eaed;
+  background: linear-gradient(135deg, #3a3f4a, #23262d); color: #c9ced6;
   font-size: 0.7rem; font-weight: 800; letter-spacing: 2px;
   padding: 6px 0;
   transform: rotate(45deg);
   box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.12);
 }
 .photo-count {
   position: absolute; top: 12px; right: 12px; z-index: 3;
@@ -426,18 +429,22 @@ a.contact-item:hover { border-color: var(--accent); }
   border-color: var(--accent);
 }
 .sold-badge {
-  display: inline-block; background: #555; color: #fff;
-  font-size: 0.65rem; font-weight: 800; letter-spacing: 1px;
-  padding: 3px 8px; border-radius: 4px; vertical-align: middle;
+  display: inline-block;
+  background: linear-gradient(135deg, #4a4f5c, #33363f);
+  color: #dfe3ea;
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 1.5px;
+  padding: 4px 10px; border-radius: 999px; vertical-align: middle;
   margin-left: 8px;
+  border: 1px solid rgba(255,255,255,0.18);
+  text-transform: uppercase;
 }
 .stock-card.sold .stock-foot strong {
-  color: #cfd3d8; font-size: 1rem; font-weight: 700;
-  background: #2c3038; box-shadow: none;
+  color: #aab0bc; font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
 }
-.stock-card.sold { opacity: 0.7; }
-.stock-card.sold img { filter: grayscale(0.7); }
-.stock-card.sold:hover { border-color: #555; transform: none; box-shadow: none; }
+.stock-card.sold { opacity: 0.85; }
+.stock-card.sold img { filter: saturate(0.6) brightness(0.92); }
+.stock-card.sold:hover { border-color: rgba(255,255,255,0.18); transform: none; box-shadow: none; }
 .stock-card.sold:hover .stock-img img { transform: none; }
 .gallery-title { margin-top: 56px; font-size: 1.3rem; }
 .gallery {
