@@ -600,7 +600,6 @@
                 </div>
               </div>
               <div class="image-preview-grid" id="imagePreview"></div>
-              <input type="text" id="imageUrlInput" class="image-url-input" placeholder="Or paste image URL and press Enter">
               <textarea id="images" style="display: none;"></textarea>
             </div>
 
@@ -725,13 +724,6 @@
     }
 
     // Image handling
-    function addImageUrl(url) {
-      if (!url) return;
-      imageUrls.push(url);
-      updateImagePreview();
-      document.getElementById('images').value = JSON.stringify(imageUrls);
-    }
-
     function updateImagePreview() {
       const preview = document.getElementById('imagePreview');
       preview.innerHTML = imageUrls.map((url, idx) => `
@@ -794,14 +786,7 @@
       });
     });
 
-    // Image URL input
-    document.getElementById('imageUrlInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addImageUrl(e.target.value.trim());
-        e.target.value = '';
-      }
-    });
+    // Image URL input removed - only file upload supported
 
     // Edit vehicle
     function editVehicle(id) {
