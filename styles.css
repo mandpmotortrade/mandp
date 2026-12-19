@@ -232,6 +232,7 @@ body::after {
   margin-bottom: 18px;
 }
 .divider-center { margin: 40px auto 0; }
+.divider-long { width: 160px; height: 5px; }
 section { padding: 64px 0; }
 h2 {
   font-family: "Archivo Black", "Inter", sans-serif;
