@@ -5,7 +5,8 @@
 const TYPE_PAGES = { '/cars': 'Car', '/vans': 'Van', '/lorries': 'Lorry', '/caravans': 'Caravan', '/plant': 'Plant' };
 const cleanPath = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 const pageType = TYPE_PAGES[cleanPath] || new URLSearchParams(location.search).get('type') || null;
-const pageLabel = pageType ? pageType + 's' : null;
+const TYPE_LABELS = { Car: 'Cars', Van: 'Vans', Lorry: 'Lorries', Caravan: 'Caravans', Plant: 'Plant', Forklift: 'Forklifts' };
+const pageLabel = pageType ? (TYPE_LABELS[pageType] || pageType) : null;
 
 async function loadVehicles() {
   try {
