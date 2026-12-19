@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - M&P Motor Trade</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../logo.jpg">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: var(--bg);
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    .admin-header {
+      background: var(--card);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .admin-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+    }
+    .admin-header h1 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 1.3rem;
+      margin: 0;
+      color: var(--text);
+    }
+    .admin-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .admin-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .admin-nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+    }
+    .admin-nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+    .admin-nav a.logout {
+      color: #ef4444;
+    }
+    .admin-nav a.logout:hover {
+      background: rgba(239,68,68,0.1);
+      color: #ef4444;
+    }
+
+    .admin-main {
+      padding: 32px 0;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .filter-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-select {
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .filter-count {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-left: auto;
+    }
+
+    /* Vehicle Grid */
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .vehicle-card {
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .vehicle-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    .vehicle-card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-2);
+    }
+    .vehicle-card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .vehicle-card h3 {
+      font-size: 1.1rem;
+      margin: 0 0 8px 0;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .vehicle-card-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .vehicle-card-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .vehicle-card-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .vehicle-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .vehicle-card-actions .btn {
+      flex: 1;
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+
+    /* Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-available {
+      background: rgba(37,211,102,0.15);
+      color: #25d366;
+      border: 1px solid rgba(37,211,102,0.3);
+    }
+    .status-sold {
+      background: rgba(239,68,68,0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.3);
+    }
+    .badge-featured {
+      background: rgba(232,85,31,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(232,85,31,0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-just-in {
+      background: rgba(59,130,246,0.15);
+      color: #3b82f6;
+      border: 1px solid rgba(59,130,246,0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(232,85,31,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232,85,31,0.4);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    .btn-danger {
+      background: rgba(239,68,68,0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.3);
+    }
+    .btn-danger:hover {
+      background: rgba(239,68,68,0.2);
+    }
+    .btn-edit {
+      background: rgba(59,130,246,0.1);
+      color: #3b82f6;
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+    .btn-edit:hover {
+      background: rgba(59,130,246,0.2);
+    }
+    .btn-small {
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+    .empty-state h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .empty-state p {
+      font-size: 0.95rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+    .modal-close:hover {
+      color: var(--accent);
+    }
+
+    /* Form in Modal */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,85,31,0.15);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    /* Checkboxes */
+    .checkbox-group {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    /* Image Upload */
+    .image-upload-area {
+      border: 2px dashed rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 16px;
+    }
+    .image-upload-area:hover {
+      border-color: var(--accent);
+      background: rgba(232,85,31,0.05);
+    }
+    .image-upload-area input[type="file"] {
+      display: none;
+    }
+    .image-upload-text {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .image-upload-text strong {
+      color: var(--accent);
+    }
+    .image-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .image-preview-item {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    .image-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .image-preview-item .remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(239,68,68,0.9);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .image-preview-item .remove-btn:hover {
+      background: #ef4444;
+    }
+    .image-preview-item .order-controls {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      right: 4px;
+      display: flex;
+      gap: 4px;
+    }
+    .image-preview-item .order-controls button {
+      flex: 1;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 0;
+      font-size: 11px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .image-preview-item .order-controls button:hover {
+      background: var(--accent);
+    }
+    .image-preview-item .order-controls button:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .image-preview-item .main-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: var(--accent);
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .image-order-hint {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: -8px 0 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .vehicle-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-nav {
+        gap: 4px;
+      }
+      .admin-nav a {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <nav class="admin-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="vehicles.html" class="active">Vehicles</a>
+        <a href="inquiries.html">Inquiries</a>
+        <a href="settings.html">Settings</a>
+        <a href="#" class="logout" onclick="adminAuth.logout(); return false;">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Vehicle List -->
+      <div class="admin-card" id="vehicles">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <h2 style="margin: 0;">Vehicle Listings</h2>
+          <button class="btn btn-primary" onclick="openModal()">+ Add Vehicle</button>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-pill active" data-status="all" onclick="setStatusFilter('all')">All</button>
+          <button class="filter-pill" data-status="available" onclick="setStatusFilter('available')">Available</button>
+          <button class="filter-pill" data-status="sold" onclick="setStatusFilter('sold')">Sold</button>
+          <select class="filter-select" id="typeFilter" onchange="setTypeFilter(this.value)">
+            <option value="all">All Types</option>
+            <option value="Car">Cars</option>
+            <option value="Van">Vans</option>
+            <option value="Lorry">Lorries</option>
+            <option value="Forklift">Forklifts</option>
+            <option value="Plant">Plant</option>
+              <option value="Caravan">Caravan</option>
+          </select>
+          <span class="filter-count" id="filterCount"></span>
+        </div>
+        <div class="vehicle-grid" id="vehicleGrid">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.3 1 12.1 1 13v3c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+            <h3>No vehicles yet</h3>
+            <p>Click "Add Vehicle" to get started</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="vehicleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Vehicle</h2>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <form id="vehicleForm">
+        <input type="hidden" id="vehicleId">
+        
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="title" required placeholder="e.g. Mazda 2 2019">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type *</label>
+            <select id="type" required>
+              <option value="">Select...</option>
+              <option value="Car">Car</option>
+              <option value="Van">Van</option>
+              <option value="Lorry">Lorry</option>
+              <option value="Forklift">Forklift</option>
+              <option value="Plant">Plant</option>
+              <option value="Caravan">Caravan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input type="number" id="year" placeholder="2019">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mileage</label>
+            <input type="number" id="mileage" placeholder="50000">
+          </div>
+          <div class="form-group">
+            <label>Price (£) *</label>
+            <input type="number" id="price" required placeholder="5000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Status</label>
+            <select id="status">
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Condition</label>
+            <select id="condition">
+              <option value="">Select...</option>
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Poor">Poor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="description" rows="3" placeholder="Vehicle description..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Images</label>
+          <div class="image-upload-area">
+            <input type="file" id="imageUpload" accept="image/*" multiple>
+            <div class="image-upload-text">
+              <strong>Click to upload</strong> or drag and drop images here
+            </div>
+          </div>
+          <div class="image-order-hint">Use the arrows to reorder. The first photo (marked MAIN) is the featured thumbnail on the website.</div>
+          <div class="image-preview-grid" id="imagePreview"></div>
+          <textarea id="images" style="display: none;"></textarea>
+        </div>
+
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="isFeatured"> Featured
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="isJustIn"> Just In
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="hasPaperwork"> Full paperwork
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Add Vehicle</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/admin.js"></script>
+  <script>
+    // Check authentication
+    if (!adminAuth.checkAuth()) {
+      window.location.href = '/admin/';
+    }
+
+    let vehicles = [];
+    let imageUrls = [];
+    let statusFilter = 'all';
+    let typeFilter = 'all';
+
+    function getFilteredVehicles() {
+      let list = vehicles.filter(v => {
+        if (statusFilter !== 'all' && v.status !== statusFilter) return false;
+        if (typeFilter !== 'all' && v.type !== typeFilter) return false;
+        return true;
+      });
+      // Available first, then sold; newest first within each group
+      list.sort((a, b) => {
+        if (a.status !== b.status) return a.status === 'available' ? -1 : 1;
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
+      return list;
+    }
+
+    function setStatusFilter(status) {
+      statusFilter = status;
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.status === status);
+      });
+      renderVehicles();
+    }
+
+    function setTypeFilter(type) {
+      typeFilter = type;
+      renderVehicles();
+    }
+
+    // Modal functions
+    function openModal() {
+      document.getElementById('vehicleModal').classList.add('active');
+      document.getElementById('modalTitle').textContent = 'Add New Vehicle';
+      document.getElementById('submitBtn').textContent = 'Add Vehicle';
+      document.getElementById('vehicleId').value = '';
+      imageUrls = [];
+      updateImagePreview();
+    }
+
+    function closeModal() {
+      document.getElementById('vehicleModal').classList.remove('active');
+      document.getElementById('vehicleForm').reset();
+      document.getElementById('vehicleId').value = '';
+      imageUrls = [];
+      updateImagePreview();
+    }
+
+    // Load vehicles
+    async function loadVehicles() {
+      console.log('Loading vehicles...');
+      try {
+        vehicles = await vehicleAPI.getVehicles();
+        console.log('Vehicles loaded:', vehicles);
+        renderVehicles();
+        updateStats();
+      } catch (error) {
+        console.error('Error loading vehicles:', error);
+        document.getElementById('vehicleGrid').innerHTML = '<p style="color: #ef4444;">Error loading vehicles. Check console for details.</p>';
+      }
+    }
+
+    // Render vehicle list
+    function renderVehicles() {
+      const vehicleGrid = document.getElementById('vehicleGrid');
+      const filtered = getFilteredVehicles();
+      document.getElementById('filterCount').textContent = `${filtered.length} of ${vehicles.length} shown`;
+
+      if (filtered.length === 0) {
+        vehicleGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C1.4 11.3 1 12.1 1 13v3c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+            <h3>${vehicles.length === 0 ? 'No vehicles yet' : 'No vehicles match this filter'}</h3>
+            <p>${vehicles.length === 0 ? 'Click "Add Vehicle" to get started' : 'Try a different filter'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      vehicleGrid.innerHTML = filtered.map(vehicle => {
+        const images = vehicle.images || [];
+        const mainImage = images[0] || '../logo.jpg';
+        const statusBadge = vehicle.status === 'sold' 
+          ? '<span class="status-badge status-sold">SOLD</span>' 
+          : '<span class="status-badge status-available">Available</span>';
+        const featuredBadge = vehicle.is_featured ? '<span class="badge-featured">Featured</span>' : '';
+        const justInBadge = vehicle.is_just_in ? '<span class="badge-just-in">Just In</span>' : '';
+        
+        return `
+          <div class="vehicle-card">
+            <img src="${mainImage}" alt="${vehicle.title}" class="vehicle-card-img" onerror="this.src='../logo.jpg'">
+            <div class="vehicle-card-body">
+              <h3>${vehicle.title}</h3>
+              <div class="vehicle-card-meta">
+                ${vehicle.type} | ${vehicle.year || 'N/A'} | ${vehicle.mileage ? vehicle.mileage.toLocaleString() + ' miles' : 'N/A'}
+              </div>
+              <div class="vehicle-card-badges">
+                ${statusBadge}${featuredBadge}${justInBadge}
+              </div>
+              <div class="vehicle-card-price">£${vehicle.price ? vehicle.price.toLocaleString() : 'N/A'}</div>
+              <div class="vehicle-card-actions">
+                <button class="btn btn-edit btn-small" onclick="editVehicle(${vehicle.id})">Edit</button>
+                <button class="btn btn-danger btn-small" onclick="deleteVehicle(${vehicle.id})">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Update stats
+    function updateStats() {
+      document.getElementById('totalVehicles').textContent = vehicles.length;
+      document.getElementById('availableVehicles').textContent = vehicles.filter(v => v.status === 'available').length;
+      document.getElementById('soldVehicles').textContent = vehicles.filter(v => v.status === 'sold').length;
+    }
+
+    // Image handling
+    function updateImagePreview() {
+      const preview = document.getElementById('imagePreview');
+      preview.innerHTML = imageUrls.map((url, idx) => `
+        <div class="image-preview-item">
+          <img src="${url}" onerror="this.style.display='none'">
+          ${idx === 0 ? '<span class="main-badge">Main</span>' : ''}
+          <button class="remove-btn" onclick="removeImage(${idx})">×</button>
+          <div class="order-controls">
+            <button onclick="moveImage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Move left">&#8592;</button>
+            <button onclick="moveImage(${idx}, 1)" ${idx === imageUrls.length - 1 ? 'disabled' : ''} title="Move right">&#8594;</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('images').value = JSON.stringify(imageUrls);
+    }
+
+    function moveImage(idx, dir) {
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= imageUrls.length) return;
+      [imageUrls[idx], imageUrls[newIdx]] = [imageUrls[newIdx], imageUrls[idx]];
+      updateImagePreview();
+    }
+
+    function removeImage(idx) {
+      imageUrls.splice(idx, 1);
+      updateImagePreview();
+      document.getElementById('images').value = JSON.stringify(imageUrls);
+    }
+
+    // Compress image: resize to max 1400px and re-encode as JPEG ~80%
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const maxDim = 1400;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = maxDim / Math.max(width, height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => resolve(e.target.result);
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      compressImage(file).then(dataUrl => {
+        if (dataUrl) {
+          imageUrls.push(dataUrl);
+          updateImagePreview();
+          document.getElementById('images').value = JSON.stringify(imageUrls);
+        }
+      });
+    }
+
+    // Click upload area to open file picker
+    document.querySelector('.image-upload-area').addEventListener('click', function() {
+      document.getElementById('imageUpload').click();
+    });
+
+    // File upload handler
+    document.getElementById('imageUpload').addEventListener('change', function(e) {
+      Array.from(e.target.files).forEach(addImageFile);
+      e.target.value = '';
+    });
+
+    // Drag and drop
+    document.querySelector('.image-upload-area').addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.currentTarget.style.borderColor = 'var(--accent)';
+    });
+
+    document.querySelector('.image-upload-area').addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
+    });
+
+    document.querySelector('.image-upload-area').addEventListener('drop', (e) => {
+      e.preventDefault();
+      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
+      
+      const files = e.dataTransfer.files;
+      Array.from(files).forEach(addImageFile);
+    });
+
+    // Edit vehicle
+    function editVehicle(id) {
+      const vehicle = vehicles.find(v => v.id === id);
+      if (!vehicle) return;
+
+      document.getElementById('vehicleId').value = vehicle.id;
+      document.getElementById('title').value = vehicle.title;
+      document.getElementById('type').value = vehicle.type;
+      document.getElementById('year').value = vehicle.year || '';
+      document.getElementById('mileage').value = vehicle.mileage || '';
+      document.getElementById('price').value = vehicle.price;
+      document.getElementById('status').value = vehicle.status;
+      document.getElementById('description').value = vehicle.description || '';
+      document.getElementById('condition').value = vehicle.condition || '';
+      
+      // Handle images
+      imageUrls = vehicle.images || [];
+      document.getElementById('images').value = JSON.stringify(imageUrls);
+      updateImagePreview();
+      
+      document.getElementById('isFeatured').checked = vehicle.is_featured || false;
+      document.getElementById('isJustIn').checked = vehicle.is_just_in || false;
+      document.getElementById('hasPaperwork').checked = vehicle.paperwork || false;
+
+      document.getElementById('modalTitle').textContent = 'Edit Vehicle';
+      document.getElementById('submitBtn').textContent = 'Update Vehicle';
+      document.getElementById('vehicleModal').classList.add('active');
+    }
+
+    // Delete vehicle
+    async function deleteVehicle(id) {
+      if (!confirm('Are you sure you want to delete this vehicle?')) return;
+
+      const success = await vehicleAPI.deleteVehicle(id);
+      if (success) {
+        alert('Vehicle deleted successfully');
+        loadVehicles();
+      } else {
+        alert('Failed to delete vehicle');
+      }
+    }
+
+    // Form submit
+    document.getElementById('vehicleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const vehicleId = document.getElementById('vehicleId').value;
+      const vehicleData = {
+        title: document.getElementById('title').value,
+        type: document.getElementById('type').value,
+        year: parseInt(document.getElementById('year').value) || null,
+        mileage: parseInt(document.getElementById('mileage').value) || null,
+        price: parseInt(document.getElementById('price').value),
+        status: document.getElementById('status').value,
+        description: document.getElementById('description').value,
+        condition: document.getElementById('condition').value,
+        images: imageUrls,
+        specs: {},
+        is_featured: document.getElementById('isFeatured').checked,
+        is_just_in: document.getElementById('isJustIn').checked,
+        paperwork: document.getElementById('hasPaperwork').checked
+      };
+
+      let result;
+      if (vehicleId) {
+        result = await vehicleAPI.updateVehicle(vehicleId, vehicleData);
+        if (result) {
+          alert('Vehicle updated successfully');
+        }
+      } else {
+        result = await vehicleAPI.addVehicle(vehicleData);
+        if (result) {
+          alert('Vehicle added successfully');
+        }
+      }
+
+      if (result) {
+        closeModal();
+        loadVehicles();
+      } else {
+        alert('Failed to save vehicle');
+      }
+    });
+
+    // Close modal on outside click
+    document.getElementById('vehicleModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('vehicleModal')) {
+        closeModal();
+      }
+    });
+
+    // Load vehicles on page load
+    loadVehicles();
+  </script>
+</body>
+</html>

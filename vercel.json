@@ -13,6 +13,18 @@
       "destination": "/admin/dashboard.html"
     },
     {
+      "source": "/admin/vehicles",
+      "destination": "/admin/vehicles.html"
+    },
+    {
+      "source": "/admin/inquiries",
+      "destination": "/admin/inquiries.html"
+    },
+    {
+      "source": "/admin/settings",
+      "destination": "/admin/settings.html"
+    },
+    {
       "source": "/cars",
       "destination": "/browse.html"
     },
