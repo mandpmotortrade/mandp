@@ -787,6 +787,9 @@
           <label class="checkbox-label">
             <input type="checkbox" id="isJustIn"> Just In
           </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="hasPaperwork"> Full paperwork
+          </label>
         </div>
 
         <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Add Vehicle</button>
@@ -1023,6 +1026,7 @@
       
       document.getElementById('isFeatured').checked = vehicle.is_featured || false;
       document.getElementById('isJustIn').checked = vehicle.is_just_in || false;
+      document.getElementById('hasPaperwork').checked = vehicle.paperwork || false;
 
       document.getElementById('modalTitle').textContent = 'Edit Vehicle';
       document.getElementById('submitBtn').textContent = 'Update Vehicle';
@@ -1059,7 +1063,8 @@
         images: imageUrls,
         specs: {},
         is_featured: document.getElementById('isFeatured').checked,
-        is_just_in: document.getElementById('isJustIn').checked
+        is_just_in: document.getElementById('isJustIn').checked,
+        paperwork: document.getElementById('hasPaperwork').checked
       };
 
       let result;

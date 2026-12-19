@@ -1,0 +1,2 @@
+ALTER TABLE vehicles ADD COLUMN IF NOT EXISTS paperwork BOOLEAN DEFAULT false;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.vehicles TO anon;
