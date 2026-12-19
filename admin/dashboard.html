@@ -642,11 +642,6 @@
           <textarea id="images" style="display: none;"></textarea>
         </div>
 
-        <div class="form-group">
-          <label>Specs (JSON)</label>
-          <textarea id="specs" rows="3" placeholder='{"Engine": "1.5L", "Transmission": "Manual"}'></textarea>
-        </div>
-
         <div class="checkbox-group">
           <label class="checkbox-label">
             <input type="checkbox" id="isFeatured"> Featured
@@ -844,7 +839,6 @@
       document.getElementById('images').value = JSON.stringify(imageUrls);
       updateImagePreview();
       
-      document.getElementById('specs').value = JSON.stringify(vehicle.specs || {});
       document.getElementById('isFeatured').checked = vehicle.is_featured || false;
       document.getElementById('isJustIn').checked = vehicle.is_just_in || false;
 
@@ -881,7 +875,7 @@
         description: document.getElementById('description').value,
         condition: document.getElementById('condition').value,
         images: imageUrls,
-        specs: JSON.parse(document.getElementById('specs').value || '{}'),
+        specs: {},
         is_featured: document.getElementById('isFeatured').checked,
         is_just_in: document.getElementById('isJustIn').checked
       };
