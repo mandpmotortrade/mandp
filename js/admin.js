@@ -2,10 +2,16 @@
 const SUPABASE_URL = 'https://ikbygpiijppmynbpnqat.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_S4HdinvGCqaVEUkp45VqlQ_UZkLUGA6';
 
+// Simple hardcoded credentials
+const ADMIN_CREDENTIALS = {
+  username: 'Callum',
+  password: 'm4ndPm0t0r!'
+};
+
 // Check if user is logged in
 function checkAuth() {
-  const token = localStorage.getItem('admin_token');
-  const username = localStorage.getItem('admin_username');
+  const token = sessionStorage.getItem('admin_token');
+  const username = sessionStorage.getItem('admin_username');
   
   if (!token || !username) {
     window.location.href = '/admin/';
@@ -16,35 +22,20 @@ function checkAuth() {
 }
 
 // Login function
-async function login(username, password) {
-  try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/admin_users?username=eq.${username}&password_hash=eq.${password}`, {
-      headers: {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-      }
-    });
-
-    const data = await response.json();
-
-    if (data && data.length > 0) {
-      localStorage.setItem('admin_token', 'authenticated');
-      localStorage.setItem('admin_username', username);
-      window.location.href = '/admin/dashboard';
-      return true;
-    } else {
-      return false;
-    }
-  } catch (error) {
-    console.error('Login error:', error);
-    return false;
+function login(username, password) {
+  if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+    sessionStorage.setItem('admin_token', 'authenticated');
+    sessionStorage.setItem('admin_username', username);
+    window.location.href = '/admin/dashboard';
+    return true;
   }
+  return false;
 }
 
 // Logout function
 function logout() {
-  localStorage.removeItem('admin_token');
-  localStorage.removeItem('admin_username');
+  sessionStorage.removeItem('admin_token');
+  sessionStorage.removeItem('admin_username');
   window.location.href = '/';
 }
 
@@ -132,7 +123,7 @@ window.vehicleAPI = { getVehicles, addVehicle, updateVehicle, deleteVehicle };
 
 // Login form handler (only if on login page)
 if (document.getElementById('loginForm')) {
-  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
     e.preventDefault();
     
     const username = document.getElementById('username').value;
@@ -144,7 +135,7 @@ if (document.getElementById('loginForm')) {
     loginBtn.textContent = 'Logging in...';
     errorMsg.textContent = '';
     
-    const success = await login(username, password);
+    const success = login(username, password);
     
     if (!success) {
       errorMsg.textContent = 'Invalid username or password';
