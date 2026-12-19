@@ -442,8 +442,8 @@ a.contact-item:hover { border-color: var(--accent); }
   color: #aab0bc; font-size: 0.95rem; font-weight: 700;
   letter-spacing: 0.5px; text-transform: uppercase;
 }
-.stock-card.sold { opacity: 0.85; }
-.stock-card.sold img { filter: saturate(0.6) brightness(0.92); }
+.stock-card.sold { opacity: 1; }
+.stock-card.sold img { filter: saturate(0.85) brightness(0.97); }
 .stock-card.sold:hover { border-color: rgba(255,255,255,0.18); transform: none; box-shadow: none; }
 .stock-card.sold:hover .stock-img img { transform: none; }
 .gallery-title { margin-top: 56px; font-size: 1.3rem; }
