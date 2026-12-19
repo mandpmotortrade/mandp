@@ -195,6 +195,24 @@ body::after {
 .hero-trust span::before {
   content: '✓'; color: #fff; font-weight: 800;
 }
+.hero-tagline {
+  margin: 22px 0 0;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+}
+.hero-tagline::before {
+  content: '';
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 10px;
+  vertical-align: middle;
+}
 .hero-text {
   position: relative; z-index: 1;
   max-width: 720px; width: fit-content; max-width: min(720px, 100%);
