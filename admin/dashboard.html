@@ -997,6 +997,11 @@
       });
     }
 
+    // Click upload area to open file picker
+    document.querySelector('.image-upload-area').addEventListener('click', function() {
+      document.getElementById('imageUpload').click();
+    });
+
     // File upload handler
     document.getElementById('imageUpload').addEventListener('change', function(e) {
       Array.from(e.target.files).forEach(addImageFile);
