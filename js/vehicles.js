@@ -1,0 +1,181 @@
+// Vehicle display functionality for main site
+const SUPABASE_URL = 'https://ikbygpiijppmynbpnqat.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_S4HdinvGCqaVEUkp45VqlQ_UZkLUGA6';
+
+async function loadVehicles() {
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/vehicles?status=eq.available&order=is_featured.desc,created_at.desc`, {
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+      }
+    });
+
+    const vehicles = await response.json();
+    renderVehicles(vehicles);
+  } catch (error) {
+    console.error('Error loading vehicles:', error);
+    document.getElementById('stockGrid').innerHTML = `
+      <div class="stock-card">
+        <div class="stock-body">
+          <p>Error loading vehicles. Please try again later.</p>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function renderVehicles(vehicles) {
+  const stockGrid = document.getElementById('stockGrid');
+
+  if (!vehicles || vehicles.length === 0) {
+    stockGrid.innerHTML = `
+      <div class="stock-card">
+        <div class="stock-body">
+          <p>No vehicles available at the moment. Check back soon!</p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  stockGrid.innerHTML = vehicles.map(vehicle => {
+    const images = vehicle.images || [];
+    const mainImage = images[0] || 'https://via.placeholder.com/400x250?text=No+Image';
+    const thumbImages = images.slice(0, 5); // Show up to 5 thumbnails
+    const isSold = vehicle.status === 'sold';
+    const isFeatured = vehicle.is_featured;
+    const isJustIn = vehicle.is_just_in;
+
+    // Build spec chips
+    let specChips = '';
+    if (vehicle.type) specChips += `<span class="chip">${vehicle.type}</span>`;
+    if (vehicle.mileage) specChips += `<span class="chip">${vehicle.mileage.toLocaleString()} miles</span>`;
+    if (vehicle.condition) specChips += `<span class="chip chip-accent">${vehicle.condition}</span>`;
+
+    // Build image HTML
+    let imageHtml = '';
+    if (isSold) {
+      imageHtml = `
+        <div class="stock-img">
+          <span class="sold-ribbon">SOLD</span>
+          <img src="${mainImage}" alt="${vehicle.title}" loading="lazy">
+        </div>
+      `;
+    } else if (isJustIn) {
+      imageHtml = `
+        <div class="stock-img">
+          <span class="just-in-badge">JUST IN</span>
+          <img src="${mainImage}" alt="${vehicle.title}" loading="lazy">
+          <span class="photo-count">${images.length} photos</span>
+        </div>
+        ${thumbImages.length > 1 ? `
+          <div class="thumb-strip" data-vehicle="${vehicle.title}">
+            ${thumbImages.map((img, idx) => `
+              <img src="${img}" alt="${vehicle.title} photo ${idx + 1}" loading="lazy" data-idx="${idx}">
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    } else {
+      imageHtml = `
+        <div class="stock-img">
+          <img src="${mainImage}" alt="${vehicle.title}" loading="lazy">
+          ${images.length > 1 ? `<span class="photo-count">${images.length} photos</span>` : ''}
+        </div>
+        ${thumbImages.length > 1 ? `
+          <div class="thumb-strip" data-vehicle="${vehicle.title}">
+            ${thumbImages.map((img, idx) => `
+              <img src="${img}" alt="${vehicle.title} photo ${idx + 1}" loading="lazy" data-idx="${idx}">
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // Build footer
+    let footerHtml = '';
+    if (isSold) {
+      footerHtml = `<div class="stock-foot"><strong>Sold</strong></div>`;
+    } else {
+      footerHtml = `
+        <div class="stock-foot">
+          <strong>£${vehicle.price.toLocaleString()}</strong>
+          <a class="btn btn-small" target="_blank" rel="noopener" href="https://wa.me/27000000000?text=Hello%2C%20I%20am%20interested%20in%20the%20${encodeURIComponent(vehicle.title)}">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.9c0 5.45-4.43 9.87-9.88 9.87m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.4"/></svg>I want this</a>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="stock-card ${isFeatured && !isSold ? 'featured' : ''} ${isSold ? 'sold' : ''}">
+        ${imageHtml}
+        <div class="stock-body">
+          <h3>${vehicle.title} ${isSold ? '<span class="sold-badge">SOLD</span>' : ''}</h3>
+          ${vehicle.description ? `<p>${vehicle.description}</p>` : ''}
+          <div class="spec-chips">${specChips}</div>
+          ${footerHtml}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Initialize lightbox for thumbnails
+document.addEventListener('DOMContentLoaded', () => {
+  // Load vehicles
+  loadVehicles();
+
+  // Lightbox functionality
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  let currentImages = [];
+  let currentIndex = 0;
+
+  // Add click handlers to thumbnails
+  document.addEventListener('click', (e) => {
+    if (e.target.tagName === 'IMG' && e.target.closest('.thumb-strip')) {
+      const thumbStrip = e.target.closest('.thumb-strip');
+      const vehicleTitle = thumbStrip.getAttribute('data-vehicle');
+      const thumbs = Array.from(thumbStrip.querySelectorAll('img'));
+      
+      // Get all images from the stock card
+      const stockCard = thumbStrip.closest('.stock-card');
+      const stockImg = stockCard.querySelector('.stock-img img');
+      
+      currentImages = [stockImg.src, ...thumbs.map(t => t.src)];
+      currentIndex = thumbs.indexOf(e.target) + 1; // +1 because stock image is first
+      
+      showLightbox(currentImages[currentIndex], vehicleTitle);
+    }
+  });
+
+  function showLightbox(src, caption) {
+    lbImg.src = src;
+    lbImg.alt = caption;
+    lbCaption.textContent = caption;
+    lightbox.classList.add('open');
+  }
+
+  // Lightbox navigation
+  document.querySelector('.lb-close').addEventListener('click', () => {
+    lightbox.classList.remove('open');
+  });
+
+  document.querySelector('.lb-prev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    lbImg.src = currentImages[currentIndex];
+  });
+
+  document.querySelector('.lb-next').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    lbImg.src = currentImages[currentIndex];
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('open');
+    }
+  });
+});
