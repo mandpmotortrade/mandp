@@ -25,6 +25,7 @@ async function loadVehicles() {
     });
 
     const vehicles = await response.json();
+    window.__allVehicles = vehicles;
     renderVehicles(vehicles);
   } catch (error) {
     console.error('Error loading vehicles:', error);
@@ -40,6 +41,16 @@ async function loadVehicles() {
 
 function renderVehicles(vehicles) {
   const stockGrid = document.getElementById('stockGrid');
+
+  // Apply homepage filters if present
+  const activePill = document.querySelector('#stockFilters .sf-pill.active');
+  const statusFilter = activePill ? activePill.dataset.status : 'all';
+  const typeSelect = document.getElementById('stockTypeFilter');
+  const typeFilter = typeSelect ? typeSelect.value : 'all';
+  vehicles = vehicles.filter(v =>
+    (statusFilter === 'all' || v.status === statusFilter) &&
+    (typeFilter === 'all' || v.type === typeFilter)
+  );
 
   if (!vehicles || vehicles.length === 0) {
     stockGrid.innerHTML = `
@@ -139,6 +150,21 @@ function renderVehicles(vehicles) {
 document.addEventListener('DOMContentLoaded', () => {
   // Load vehicles
   loadVehicles();
+
+  // Stock filters (homepage)
+  document.querySelectorAll('#stockFilters .sf-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#stockFilters .sf-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      if (window.__allVehicles) renderVehicles(window.__allVehicles);
+    });
+  });
+  const typeSelect = document.getElementById('stockTypeFilter');
+  if (typeSelect) {
+    typeSelect.addEventListener('change', () => {
+      if (window.__allVehicles) renderVehicles(window.__allVehicles);
+    });
+  }
 
   // Lightbox functionality
   const lightbox = document.getElementById('lightbox');

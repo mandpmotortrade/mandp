@@ -61,6 +61,20 @@
     <div class="container">
       <h2>Motors For Sale</h2>
       <div class="divider divider-long"></div>
+      <div class="stock-filters" id="stockFilters">
+        <button class="sf-pill active" data-status="all">All</button>
+        <button class="sf-pill" data-status="available">Available</button>
+        <button class="sf-pill" data-status="sold">Sold</button>
+        <select class="sf-select" id="stockTypeFilter">
+          <option value="all">All Types</option>
+          <option value="Car">Cars</option>
+          <option value="Van">Vans</option>
+          <option value="Lorry">Lorries</option>
+          <option value="Forklift">Forklifts</option>
+          <option value="Plant">Plant</option>
+          <option value="Caravan">Caravans</option>
+        </select>
+      </div>
       <div class="stock-grid" id="stockGrid">
         <!-- Vehicles will be loaded dynamically from Supabase -->
         <div class="stock-card">
