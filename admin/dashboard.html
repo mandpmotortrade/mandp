@@ -626,8 +626,12 @@
             <input type="text" id="settingWhatsapp" placeholder="27000000000">
           </div>
           <div class="form-group">
-            <label>Phone Number (displayed on site)</label>
-            <input type="text" id="settingPhone" placeholder="+27 00 000 0000">
+            <label>Phone Number — Primary (CTA)</label>
+            <input type="text" id="settingPhone" placeholder="07882 089 274">
+          </div>
+          <div class="form-group">
+            <label>Phone Number — Secondary (display only)</label>
+            <input type="text" id="settingPhone2" placeholder="07476 661 754">
           </div>
           <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 16px;">Changes apply across the whole site: WhatsApp buttons, "I want this" links, phone links and the enquiry form.</p>
           <button type="submit" class="btn btn-primary">Save Settings</button>
@@ -1081,6 +1085,7 @@
           document.getElementById('settingBusinessName').value = map.business_name || '';
           document.getElementById('settingWhatsapp').value = map.whatsapp_number || '';
           document.getElementById('settingPhone').value = map.phone_number || '';
+          document.getElementById('settingPhone2').value = map.phone_number_2 || '';
         }
       } catch (e) {
         console.error('Settings load error:', e);
@@ -1092,7 +1097,8 @@
       const rows = [
         { key: 'business_name', value: document.getElementById('settingBusinessName').value.trim() },
         { key: 'whatsapp_number', value: document.getElementById('settingWhatsapp').value.replace(/\D/g, '') },
-        { key: 'phone_number', value: document.getElementById('settingPhone').value.trim() }
+        { key: 'phone_number', value: document.getElementById('settingPhone').value.trim() },
+        { key: 'phone_number_2', value: document.getElementById('settingPhone2').value.trim() }
       ];
       try {
         for (const row of rows) {

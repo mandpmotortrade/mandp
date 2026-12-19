@@ -37,6 +37,7 @@ async function submitToSupabase(formData) {
 window.SITE_SETTINGS = {
   whatsapp_number: '27000000000',
   phone_number: '+27 00 000 0000',
+  phone_number_2: '',
   business_name: 'M&P Motor Trade'
 };
 
@@ -63,15 +64,22 @@ function waNumber() {
 
 function applySiteSettings() {
   const wa = waNumber();
-  const phone = window.SITE_SETTINGS.phone_number || '';
-  const telDigits = phone.replace(/[^\d+]/g, '');
+  const s = window.SITE_SETTINGS;
 
   document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
     const text = a.href.includes('text=') ? a.href.split('text=')[1] : '';
     a.href = `https://wa.me/${wa}${text ? '?text=' + text : ''}`;
   });
-  document.querySelectorAll('a[href^="tel:"]').forEach(a => {
-    a.href = `tel:${telDigits}`;
+
+  // Phone numbers: elements marked data-phone-role="primary"/"secondary"
+  document.querySelectorAll('[data-phone-role]').forEach(el => {
+    const isSecond = el.getAttribute('data-phone-role') === 'secondary';
+    const num = isSecond ? (s.phone_number_2 || '') : (s.phone_number || '');
+    if (!num) { el.style.display = 'none'; return; }
+    const a = el.tagName === 'A' ? el : el.closest('a');
+    if (a) a.href = `tel:${num.replace(/[^\d+]/g, '')}`;
+    const span = el.classList.contains('phone-num') ? el : el.querySelector('.phone-num');
+    if (span) span.textContent = num;
   });
 }
 
