@@ -1,10 +1,22 @@
 // Vehicle display functionality for main site
 // SUPABASE_URL and SUPABASE_ANON_KEY are defined in supabase.js
 
+// Detect vehicle type page: /cars /vans /lorries /caravans or ?type=Car
+const TYPE_PAGES = { '/cars': 'Car', '/vans': 'Van', '/lorries': 'Lorry', '/caravans': 'Caravan' };
+const pageType = TYPE_PAGES[location.pathname.replace(/\/$/, '')] || new URLSearchParams(location.search).get('type') || null;
+const pageLabel = pageType ? pageType + 's' : null;
+
 async function loadVehicles() {
   try {
     if (typeof loadSiteSettings === 'function') await loadSiteSettings();
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/vehicles?order=is_featured.desc,created_at.desc`, {
+    if (pageLabel) {
+      document.title = `${pageLabel} For Sale — M&P Motor Trade`;
+      const h = document.getElementById('pageTitle');
+      if (h) h.textContent = `${pageLabel} For Sale`;
+    }
+    let url = `${SUPABASE_URL}/rest/v1/vehicles?order=is_featured.desc,created_at.desc`;
+    if (pageType) url += `&type=eq.${encodeURIComponent(pageType)}`;
+    const response = await fetch(url, {
       headers: {
         'apikey': SUPABASE_ANON_KEY,
         'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
