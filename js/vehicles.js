@@ -51,6 +51,8 @@ function renderVehicles(vehicles) {
     (statusFilter === 'all' || v.status === statusFilter) &&
     (typeFilter === 'all' || v.type === typeFilter)
   );
+  // Available first, then sold (keeps featured/newest order within each group)
+  vehicles.sort((a, b) => (a.status === b.status ? 0 : a.status === 'available' ? -1 : 1));
 
   if (!vehicles || vehicles.length === 0) {
     stockGrid.innerHTML = `
