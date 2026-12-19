@@ -3,7 +3,8 @@
 
 // Detect vehicle type page: /cars /vans /lorries /caravans or ?type=Car
 const TYPE_PAGES = { '/cars': 'Car', '/vans': 'Van', '/lorries': 'Lorry', '/caravans': 'Caravan' };
-const pageType = TYPE_PAGES[location.pathname.replace(/\/$/, '')] || new URLSearchParams(location.search).get('type') || null;
+const cleanPath = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+const pageType = TYPE_PAGES[cleanPath] || new URLSearchParams(location.search).get('type') || null;
 const pageLabel = pageType ? pageType + 's' : null;
 
 async function loadVehicles() {
