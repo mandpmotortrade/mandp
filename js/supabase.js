@@ -118,5 +118,5 @@ document.getElementById('sellForm').addEventListener('submit', async (e) => {
 
   // Re-enable button
   submitBtn.disabled = false;
-  submitBtn.textContent = 'Request Valuation';
+  submitBtn.textContent = 'Get My Valuation';
 });

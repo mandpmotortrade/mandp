@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sell Your Motor — M&P Motor Trade</title>
-  <meta name="description" content="Sell your vehicle to M&P Motor Trade — free, no-obligation valuations on cars, vans, lorries, plant and commercial vehicles.">
+  <meta name="description" content="Sell your vehicle to M&P Motor Trade — get an instant valuation within 24 hours on cars, vans, lorries, plant and commercial vehicles.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@
     <div class="container">
       <div class="divider"></div>
       <h2>Sell Your Motor</h2>
-      <p class="section-sub">Tell us what you've got and we'll come back with a fair offer. No obligation — usually within 24 hours.</p>
+      <p class="section-sub">Get an instant valuation within 24 hours. Just tell us what you've got — no obligation, no hassle.</p>
       <form class="sell-form" id="sellForm">
         <div class="form-row">
           <label>Your Name<input type="text" name="name" required placeholder="John Smith"></label>
@@ -55,7 +55,7 @@
         </div>
         <div class="form-row">
           <label>Vehicle Type
-            <select name="type" required>
+            <select name="type">
               <option value="">Select...</option>
               <option>Car</option>
               <option>Van</option>
@@ -68,10 +68,10 @@
           </label>
           <label>Year / Make / Model<input type="text" name="vehicle" placeholder="e.g. 2015 Ford Focus"></label>
         </div>
-        <label>Condition / Details<textarea name="details" rows="4" placeholder="Mileage, condition, any issues..."></textarea></label>
-        <button type="submit" class="btn btn-block">Request Valuation</button>
+        <label>Condition / Details<textarea name="details" rows="3" placeholder="Mileage, condition, any issues..."></textarea></label>
+        <button type="submit" class="btn btn-block">Get My Valuation</button>
         <p class="form-msg" id="formMsg"></p>
-        <p class="form-alt">Prefer a quick chat? <a href="https://wa.me/27000000000" target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
+        <p class="form-alt">Prefer WhatsApp? <a href="https://wa.me/27000000000" target="_blank" rel="noopener" id="waDirect">Message us directly →</a></p>
       </form>
     </div>
   </section>
@@ -119,14 +119,22 @@
       document.getElementById('navLinks').classList.toggle('open');
     });
 
-    // Sell form → opens WhatsApp with enquiry
+    // WhatsApp direct link → uses live settings number once loaded
+    document.getElementById('waDirect').addEventListener('click', e => {
+      const wa = (typeof waNumber === 'function' ? waNumber() : '27000000000');
+      e.currentTarget.href = `https://wa.me/${wa}?text=${encodeURIComponent("Hi M&P Motor Trade! I'd like a valuation for my vehicle.")}`;
+    });
+
+    // Sell form → saves inquiry + opens WhatsApp with all filled details
     document.getElementById('sellForm').addEventListener('submit', e => {
       e.preventDefault();
       const f = e.target;
-      const msg = `Hi M&P Motor Trade! I'd like a valuation.\n\nName: ${f.name.value}\nPhone: ${f.phone.value}\nType: ${f.type.value}\nVehicle: ${f.vehicle.value}\n\nDetails:\n${f.details.value}`;
+      const lines = [`Hi M&P Motor Trade! I'd like a valuation.`, ``, `Name: ${f.name.value}`, `Phone: ${f.phone.value}`];
+      if (f.type.value) lines.push(`Type: ${f.type.value}`);
+      if (f.vehicle.value) lines.push(`Vehicle: ${f.vehicle.value}`);
+      if (f.details.value) lines.push(``, `Details:`, f.details.value);
       const wa = (typeof waNumber === 'function' ? waNumber() : '27000000000');
-      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
-      document.getElementById('formMsg').textContent = 'Opening WhatsApp — hit send to submit your request.';
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
     });
   </script>
 </body>
