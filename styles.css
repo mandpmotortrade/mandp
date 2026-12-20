@@ -197,13 +197,13 @@ body::after {
 }
 .hero-kicker {
   font-family: "Archivo Black", sans-serif;
-  font-size: 0.8rem; letter-spacing: 4px; color: var(--accent);
+  font-size: 0.8rem; letter-spacing: 3px; color: var(--accent);
   margin-bottom: 14px;
 }
 .hero h1 {
   font-family: "Archivo Black", "Inter", sans-serif;
   font-size: clamp(2.4rem, 5.5vw, 4rem);
-  font-weight: 400; letter-spacing: -0.01em; line-height: 1.02;
+  font-weight: 400; letter-spacing: 0.5px; line-height: 1.05;
   text-transform: uppercase;
   color: #ffffff;
   margin-bottom: 20px;
@@ -288,7 +288,7 @@ section { padding: 64px 0; }
 h2 {
   font-family: "Archivo Black", "Inter", sans-serif;
   font-size: clamp(1.9rem, 3.8vw, 2.6rem); font-weight: 400;
-  letter-spacing: -0.01em; text-transform: uppercase;
+  letter-spacing: 0.5px; text-transform: uppercase;
   margin-bottom: 12px;
 }
 
