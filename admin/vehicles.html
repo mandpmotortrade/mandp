@@ -733,8 +733,15 @@
             <input type="checkbox" id="isJustIn"> Just In
           </label>
           <label class="checkbox-label">
-            <span>Full paperwork</span>
-            <select id="hasPaperwork" class="form-input" style="width:auto; padding:6px 10px;">
+            <span>Logbook</span>
+            <select id="hasLogbook" class="form-input" style="width:auto; padding:6px 10px;">
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label class="checkbox-label">
+            <span>Service history</span>
+            <select id="hasServiceHistory" class="form-input" style="width:auto; padding:6px 10px;">
               <option value="yes">Yes</option>
               <option value="no">No</option>
             </select>
@@ -999,7 +1006,8 @@
       
       document.getElementById('isFeatured').checked = vehicle.is_featured || false;
       document.getElementById('isJustIn').checked = vehicle.is_just_in || false;
-      document.getElementById('hasPaperwork').value = vehicle.paperwork ? 'yes' : 'no';
+      document.getElementById('hasLogbook').value = vehicle.logbook ? 'yes' : 'no';
+      document.getElementById('hasServiceHistory').value = vehicle.service_history ? 'yes' : 'no';
 
       document.getElementById('modalTitle').textContent = 'Edit Vehicle';
       document.getElementById('submitBtn').textContent = 'Update Vehicle';
@@ -1037,7 +1045,8 @@
         specs: {},
         is_featured: document.getElementById('isFeatured').checked,
         is_just_in: document.getElementById('isJustIn').checked,
-        paperwork: document.getElementById('hasPaperwork').value === 'yes'
+        logbook: document.getElementById('hasLogbook').value === 'yes',
+        service_history: document.getElementById('hasServiceHistory').value === 'yes'
       };
 
       let result;
