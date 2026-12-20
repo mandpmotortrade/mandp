@@ -5,7 +5,7 @@
   --accent: #e8551f;
   --accent-dark: #c74518;
   --text: #f2f4f7;
-  --muted: #aab4c0;
+  --muted: #eef1f5;
   --radius: 14px;
 }
 
@@ -519,7 +519,7 @@ a.contact-item:hover { border-color: var(--accent); }
 .sold-ribbon {
   position: absolute; top: 20px; right: -42px; z-index: 3;
   width: 150px; text-align: center;
-  background: linear-gradient(135deg, #3a3f4a, #23262d); color: #c9ced6;
+  background: linear-gradient(135deg, #4a4f5c, #2e323c); color: #eef1f5;
   font-size: 0.7rem; font-weight: 800; letter-spacing: 2px;
   padding: 6px 0;
   transform: rotate(45deg);
@@ -557,7 +557,7 @@ a.contact-item:hover { border-color: var(--accent); }
 .sold-badge {
   display: inline-block;
   background: linear-gradient(135deg, #4a4f5c, #33363f);
-  color: #dfe3ea;
+  color: #eef1f5;
   font-size: 0.62rem; font-weight: 800; letter-spacing: 1.5px;
   padding: 4px 10px; border-radius: 999px; vertical-align: middle;
   margin-left: 8px;
@@ -565,7 +565,7 @@ a.contact-item:hover { border-color: var(--accent); }
   text-transform: uppercase;
 }
 .stock-card.sold .stock-foot strong {
-  color: #aab0bc; font-size: 0.95rem; font-weight: 700;
+  color: #eef1f5; font-size: 0.95rem; font-weight: 700;
   letter-spacing: 0.5px; text-transform: uppercase;
 }
 .stock-card.sold { opacity: 1; }
