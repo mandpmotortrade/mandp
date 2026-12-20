@@ -864,3 +864,40 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
   .wa-float span { display: none; }
   .wa-float { padding: 14px; }
 }
+
+/* ---------- Polish ---------- */
+::selection { background: rgba(232,85,31,0.45); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Inputs */
+.sell-form input::placeholder,
+.sell-form textarea::placeholder { color: rgba(170,180,192,0.45); }
+.sell-form input, .sell-form select, .sell-form textarea {
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Button sheen sweep on hover */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: ''; position: absolute; top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+.btn:hover::after { left: 130%; }
+
+/* Stock card polish */
+.stock-card { border-radius: 16px; }
+.stock-body h3 { font-family: "Archivo Black", "Manrope", sans-serif; font-weight: 400; letter-spacing: 0.3px; }
+.stock-img img { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Chips: slightly larger tap targets */
+.chip { padding: 6px 13px; }
