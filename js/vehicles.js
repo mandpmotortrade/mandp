@@ -76,12 +76,24 @@ function renderVehicles(vehicles) {
         .sort((a, b) => rank(b.type) - rank(a.type))
         .slice(0, 6);
       if (others.length) {
-        window.__displayedVehicles = others;
+        const PAGE_FOR_TYPE = { Car: 'cars.html', Van: 'vans.html', Lorry: 'lorries.html', Caravan: 'caravans.html', Plant: 'plant.html' };
         stockGrid.innerHTML = `
           <div class="stock-card" style="cursor:default;grid-column:1/-1;">
             <div class="stock-body"><p>${msg} Check back soon — meanwhile, take a look at these:</p></div>
           </div>
-        ` + others.map((v, i) => vehicleCardHtml(v, i)).join('');
+          <div class="stock-thumbs" style="grid-column:1/-1;">
+            ${others.map(v => `
+              <a class="stock-thumb" href="${PAGE_FOR_TYPE[v.type] || 'browse.html?type=' + encodeURIComponent(v.type)}">
+                <img src="${(v.images && v.images[0]) || 'https://via.placeholder.com/400x250?text=No+Image'}" alt="${v.title}" loading="lazy">
+                <div class="stock-thumb-info">
+                  <strong>${v.title}</strong>
+                  <span>£${(v.price || 0).toLocaleString()}</span>
+                  <em>${TYPE_LABELS[v.type] || v.type}</em>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        `;
         return;
       }
     }

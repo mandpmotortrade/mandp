@@ -664,6 +664,38 @@ a.contact-item:hover { border-color: var(--accent); }
 .stock-note { margin-top: 32px; color: var(--muted); }
 .stock-suggest { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .stock-suggest a { text-decoration: none; }
+
+/* Suggested stock thumbnails (empty category pages) */
+.stock-thumbs {
+  display: grid; grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 14px; margin-top: 8px;
+}
+.stock-thumb {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.stock-thumb:hover {
+  transform: translateY(-3px); border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+.stock-thumb img {
+  width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block;
+}
+.stock-thumb-info { padding: 10px 12px; display: grid; gap: 2px; }
+.stock-thumb-info strong {
+  font-size: 0.9rem; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.stock-thumb-info span { color: var(--accent); font-weight: 800; font-size: 0.9rem; }
+.stock-thumb-info em {
+  color: var(--muted); font-style: normal;
+  font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
 .stock-note a { color: var(--accent); }
 
 /* Sell form */
