@@ -43,7 +43,7 @@
         <a href="#services">What We Do</a>
         <a href="#about">About Us</a>
         <a href="#reviews">Reviews</a>
-        <a href="#sell">Sell Your Motor</a>
+        <a href="sell.html">Sell Your Motor</a>
         <a href="#contact" class="btn btn-small">Contact</a>
       </nav>
     </div>
@@ -56,7 +56,7 @@
         <p class="lede">Quality used cars, vans, plant and commercial vehicles — bought and sold at <strong>honest prices</strong> with <strong>zero hassle</strong>.</p>
         <div class="hero-actions">
           <a href="#stock" class="btn">View Motors</a>
-          <a href="#sell" class="btn btn-ghost">Sell Your Motor</a>
+          <a href="sell.html" class="btn btn-ghost">Sell Your Motor</a>
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@
         <div class="card">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></div>
           <h3>Plant &amp; Forklifts</h3>
-          <p>Earthmoving plant, forklifts and industrial equipment bought and sold.</p>
+          <p>Plant machinery, forklifts and industrial equipment bought and sold.</p>
           <span class="card-arrow">→</span>
         </div>
         <div class="card">
@@ -130,38 +130,6 @@
         </div>
       </div>
       <div class="divider divider-center"></div>
-    </div>
-  </section>
-
-  <section class="sell" id="sell">
-    <div class="container">
-      <div class="divider"></div>
-      <h2>Get a Quote for Your Vehicle</h2>
-      <p class="section-sub">Tell us what you've got and we'll come back with a fair offer. No obligation — usually within 24 hours.</p>
-      <form class="sell-form" id="sellForm">
-        <div class="form-row">
-          <label>Your Name<input type="text" name="name" required placeholder="John Smith"></label>
-          <label>Phone<input type="tel" name="phone" required placeholder="+44 ..."></label>
-        </div>
-        <div class="form-row">
-          <label>Vehicle Type
-            <select name="type" required>
-              <option value="">Select...</option>
-              <option>Car</option>
-              <option>Van</option>
-              <option>Lorry / Truck</option>
-              <option>Forklift</option>
-              <option>Plant / Earthmoving</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>Year / Make / Model<input type="text" name="vehicle" placeholder="e.g. 2015 Ford Focus"></label>
-        </div>
-        <label>Condition / Details<textarea name="details" rows="4" placeholder="Mileage, condition, any issues..."></textarea></label>
-        <button type="submit" class="btn btn-block">Request Valuation</button>
-        <p class="form-msg" id="formMsg"></p>
-        <p class="form-alt">Prefer a quick chat? <a href="https://wa.me/27000000000" target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
-      </form>
     </div>
   </section>
 
@@ -238,7 +206,7 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <a href="#stock">Motors For Sale</a>
-        <a href="#sell">Get a Quote</a>
+        <a href="sell.html">Get a Quote</a>
         <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
       </div>
@@ -412,15 +380,6 @@
       });
     });
 
-    // Sell form → opens WhatsApp with enquiry
-    document.getElementById('sellForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const f = e.target;
-      const msg = `Hi M&P Motor Trade! I'd like a valuation.\n\nName: ${f.name.value}\nPhone: ${f.phone.value}\nType: ${f.type.value}\nVehicle: ${f.vehicle.value}\n\nDetails:\n${f.details.value}`;
-      const wa = (typeof waNumber === 'function' ? waNumber() : '27000000000');
-      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
-      document.getElementById('formMsg').textContent = 'Opening WhatsApp — hit send to submit your request.';
-    });
   </script>
 </body>
 </html>

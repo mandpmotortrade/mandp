@@ -43,6 +43,10 @@
     {
       "source": "/plant",
       "destination": "/browse.html"
+    },
+    {
+      "source": "/sell",
+      "destination": "/sell.html"
     }
   ]
 }
