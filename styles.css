@@ -740,6 +740,17 @@ a.contact-item:hover { border-color: var(--accent); }
   text-align: center; color: var(--muted); font-size: 0.9rem;
 }
 
+.cta-banner {
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(232,85,31,0.16), rgba(232,85,31,0.05) 60%),
+    var(--bg-2);
+  border-top: 1px solid rgba(232,85,31,0.25);
+  border-bottom: 1px solid rgba(232,85,31,0.25);
+}
+.cta-banner h2 { margin-bottom: 10px; }
+.cta-banner p { color: var(--muted); margin-bottom: 26px; font-size: 1.05rem; }
+
 footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
 .footer-grid {
   display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 48px;
