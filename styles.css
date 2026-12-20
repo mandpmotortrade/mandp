@@ -863,6 +863,8 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
     position: absolute; left: 50%; top: 50%;
     transform: translate(-50%, -50%);
     flex-direction: column; align-items: center; gap: 3px;
+    border-left: 1px solid rgba(255,255,255,0.14);
+    padding-left: 14px;
   }
   .brand-logo { height: 32px; width: 32px; border-radius: 9px; }
   .brand-name {
