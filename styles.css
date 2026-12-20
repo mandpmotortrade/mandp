@@ -653,6 +653,11 @@ a.contact-item:hover { border-color: var(--accent); }
   box-shadow: 0 0 0 3px rgba(232,85,31,0.15);
 }
 .btn-block { width: 100%; text-align: center; padding: 15px; font-size: 1rem; }
+.btn-whatsapp {
+  background: linear-gradient(135deg, #2bd46a, #128c7e);
+  margin-top: 12px;
+}
+.btn-whatsapp:hover { filter: brightness(1.1); transform: translateY(-2px); }
 .form-alt { text-align: center; color: var(--muted); font-size: 0.9rem; }
 .form-alt a { color: #25d366; font-weight: 600; text-decoration: none; }
 .form-alt a:hover { text-decoration: underline; }
