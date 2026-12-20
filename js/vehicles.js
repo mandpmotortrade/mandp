@@ -54,6 +54,7 @@ function renderVehicles(vehicles) {
   );
   // Available first, then sold (keeps featured/newest order within each group)
   vehicles.sort((a, b) => (a.status === b.status ? 0 : a.status === 'available' ? -1 : 1));
+  window.__displayedVehicles = vehicles;
 
   if (!vehicles || vehicles.length === 0) {
     stockGrid.innerHTML = `
@@ -137,7 +138,7 @@ function renderVehicles(vehicles) {
     }
 
     return `
-      <div class="stock-card ${isFeatured && !isSold ? 'featured' : ''} ${isSold ? 'sold' : ''}">
+      <div class="stock-card ${isFeatured && !isSold ? 'featured' : ''} ${isSold ? 'sold' : ''}" data-vidx="${vehicles.indexOf(vehicle)}">
         ${imageHtml}
         <div class="stock-body">
           <h3>${vehicle.title} ${isSold ? '<span class="sold-badge">SOLD</span>' : ''}</h3>
@@ -193,6 +194,20 @@ document.addEventListener('DOMContentLoaded', () => {
       
       showLightbox(currentImages[currentIndex], vehicleTitle);
     }
+  });
+
+  // Click anywhere on a vehicle card → open full gallery
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.stock-card');
+    if (!card || e.target.closest('a') || e.target.closest('.thumb-strip')) return;
+    const v = window.__displayedVehicles && window.__displayedVehicles[card.dataset.vidx];
+    const imgs = (v && v.images && v.images.length) ? v.images
+      : [card.querySelector('.stock-img img')?.src].filter(Boolean);
+    if (!imgs.length) return;
+    currentImages = imgs;
+    currentIndex = 0;
+    showLightbox(imgs[0], v ? v.title : '');
+    e.preventDefault();
   });
 
   function showLightbox(src, caption) {

@@ -85,8 +85,32 @@ function applySiteSettings() {
 
 document.addEventListener('DOMContentLoaded', loadSiteSettings);
 
+// Back to top button
+(function () {
+  const btn = document.createElement('button');
+  btn.className = 'to-top';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '↑';
+  document.body.appendChild(btn);
+  const onScroll = () => btn.classList.toggle('show', window.scrollY > 600);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+
+// Highlight current page in nav
+(function () {
+  const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = (a.getAttribute('href') || '').replace('.html', '');
+    if (href && href === page) a.classList.add('active');
+  });
+})();
+
 // Form submission handler
-document.getElementById('sellForm').addEventListener('submit', async (e) => {
+const sellForm = document.getElementById('sellForm');
+if (sellForm) sellForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   const formMsg = document.getElementById('formMsg');
