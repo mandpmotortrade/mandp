@@ -14,7 +14,7 @@ function checkAuth() {
   const username = sessionStorage.getItem('admin_username');
   
   if (!token || !username) {
-    window.location.href = '/admin/';
+    window.location.href = 'index.html';
     return false;
   }
   
@@ -26,7 +26,7 @@ function login(username, password) {
   if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
     sessionStorage.setItem('admin_token', 'authenticated');
     sessionStorage.setItem('admin_username', username);
-    window.location.href = '/admin/dashboard';
+    window.location.href = 'dashboard.html';
     return true;
   }
   return false;
@@ -36,7 +36,7 @@ function login(username, password) {
 function logout() {
   sessionStorage.removeItem('admin_token');
   sessionStorage.removeItem('admin_username');
-  window.location.href = '/';
+  window.location.href = '../index.html';
 }
 
 // Vehicle CRUD operations
