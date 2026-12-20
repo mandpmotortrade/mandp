@@ -654,7 +654,7 @@ a.contact-item:hover { border-color: var(--accent); }
 }
 .btn-block { width: 100%; text-align: center; padding: 15px; font-size: 1rem; }
 .btn-whatsapp {
-  background: linear-gradient(135deg, #2bd46a, #128c7e);
+  background: linear-gradient(135deg, #f5844f, #e8551f);
   margin-top: 12px;
 }
 .btn-whatsapp:hover { filter: brightness(1.1); transform: translateY(-2px); }
