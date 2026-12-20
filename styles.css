@@ -660,6 +660,10 @@ a.contact-item:hover { border-color: var(--accent); }
 .btn-whatsapp:hover { filter: brightness(1.1); transform: translateY(-2px); }
 .btn-orange {
   background: linear-gradient(135deg, #f5844f, #e8551f);
+  box-shadow: 0 10px 30px rgba(232,85,31,0.45), 0 0 0 1px rgba(255,255,255,0.15) inset, inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.btn-orange:hover {
+  box-shadow: 0 16px 40px rgba(232,85,31,0.55), 0 0 24px rgba(232,85,31,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
 }
 .form-alt { text-align: center; color: var(--muted); font-size: 0.9rem; }
 .form-alt a { color: #25d366; font-weight: 600; text-decoration: none; }
