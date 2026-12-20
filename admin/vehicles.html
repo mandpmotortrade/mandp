@@ -1028,9 +1028,18 @@
     }
 
     // Form submit
+    let isSubmitting = false;
     document.getElementById('vehicleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+
+      try {
       const vehicleId = document.getElementById('vehicleId').value;
       const vehicleData = {
         title: document.getElementById('title').value,
@@ -1067,6 +1076,11 @@
         loadVehicles();
       } else {
         alert('Failed to save vehicle');
+      }
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     });
 
