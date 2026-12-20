@@ -872,9 +872,10 @@
 
     // Update stats
     function updateStats() {
-      document.getElementById('totalVehicles').textContent = vehicles.length;
-      document.getElementById('availableVehicles').textContent = vehicles.filter(v => v.status === 'available').length;
-      document.getElementById('soldVehicles').textContent = vehicles.filter(v => v.status === 'sold').length;
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('totalVehicles', vehicles.length);
+      set('availableVehicles', vehicles.filter(v => v.status === 'available').length);
+      set('soldVehicles', vehicles.filter(v => v.status === 'sold').length);
     }
 
     // Image handling
