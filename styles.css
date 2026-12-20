@@ -838,10 +838,17 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
   display: none; background: none; border: none; color: var(--text);
   font-size: 1.6rem; cursor: pointer; padding: 6px;
 }
+.nav-phone { display: none; }
 .nav-links.open { display: flex; }
 @media (max-width: 800px) {
   .hero .container, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .nav-toggle { display: block; }
+  .nav-phone {
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); padding: 8px; margin-right: 6px;
+    border: 1px solid rgba(232,85,31,0.4); border-radius: 10px;
+    background: rgba(232,85,31,0.1);
+  }
   .nav-links {
     display: none; position: absolute; top: 72px; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
