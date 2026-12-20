@@ -87,6 +87,7 @@ function renderVehicles(vehicles) {
             `).join('')}
           </div>
         `;
+        if (window.initReveals) window.initReveals(stockGrid);
         return;
       }
     }
@@ -104,10 +105,12 @@ function renderVehicles(vehicles) {
         </div>
       </div>
     `;
+    if (window.initReveals) window.initReveals(stockGrid);
     return;
   }
 
   stockGrid.innerHTML = vehicles.map((vehicle, vidx) => vehicleCardHtml(vehicle, vidx)).join('');
+  if (window.initReveals) window.initReveals(stockGrid);
 }
 
 function vehicleCardHtml(vehicle, vidx) {

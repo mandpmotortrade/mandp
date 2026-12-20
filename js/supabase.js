@@ -144,3 +144,26 @@ if (sellForm) sellForm.addEventListener('submit', async (e) => {
   submitBtn.disabled = false;
   submitBtn.textContent = 'Get My Valuation';
 });
+
+// Scroll reveal animations — skipped on homepage (GSAP handles it there)
+window.initReveals = function (scope) {
+  if (typeof gsap !== 'undefined') return;
+  if (!window.__revealIO) {
+    window.__revealIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('revealed');
+          window.__revealIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  }
+  (scope || document).querySelectorAll(
+    '.stock-card, .review-card, .card, .stat, .contact-item, .sell-form, .stock-thumb, .gallery img'
+  ).forEach(el => {
+    if (el.classList.contains('reveal')) return;
+    el.classList.add('reveal');
+    window.__revealIO.observe(el);
+  });
+};
+document.addEventListener('DOMContentLoaded', () => window.initReveals(document));
