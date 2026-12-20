@@ -132,10 +132,10 @@ body::after {
   .dropdown-menu {
     display: flex; position: static; transform: none;
     background: transparent; border: none; box-shadow: none;
-    padding: 0 0 0 22px; margin: 6px 0 10px 4px;
+    padding: 4px 0 4px 26px; margin: 4px 0 14px 2px;
     border-left: 2px solid rgba(232,85,31,0.4);
   }
-  .dropdown-menu a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .dropdown-menu a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
 }
 
 /* Buttons */
@@ -843,11 +843,15 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
     display: none; position: absolute; top: 72px; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
     background: var(--bg-2); border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding: 12px 24px 20px;
+    padding: 16px 24px 24px;
   }
   .nav-links.open { display: flex; }
-  .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .nav-links a.btn { margin-top: 12px; text-align: center; }
+  .nav-links > a, .nav-links .nav-parent {
+    padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-links .nav-dropdown { display: block; }
+  .nav-links .nav-parent { display: flex; width: 100%; }
+  .nav-links a.btn { margin-top: 18px; margin-bottom: 6px; text-align: center; padding: 14px 0; }
   .form-row { grid-template-columns: 1fr; }
   .stock-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
   .stock-filters::-webkit-scrollbar { display: none; }
