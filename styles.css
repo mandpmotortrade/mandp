@@ -216,10 +216,7 @@ body::after {
   font-size: clamp(2.6rem, 6vw, 4.4rem);
   font-weight: 400; letter-spacing: 0.5px; line-height: 1.05;
   text-transform: uppercase;
-  color: #ffffff;
   margin-bottom: 20px;
-}
-.hero h1 span {
   background: linear-gradient(100deg, #ff8a4d 0%, #e8551f 35%, #f7b267 60%, #e8551f 85%);
   background-size: 220% 100%;
   -webkit-background-clip: text; background-clip: text;
