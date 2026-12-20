@@ -708,6 +708,7 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
 .footer-brand { display: flex; align-items: center; gap: 14px; }
 .footer-brand .brand-mark { width: 52px; height: 52px; font-size: 1.3rem; border-radius: 12px; flex-shrink: 0; }
 .footer-brand .brand-mark span { font-size: 1.7rem; }
+.footer-brand .brand-logo { width: 52px; height: 52px; flex-shrink: 0; }
 .footer-brand strong { font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: 1.05rem; letter-spacing: 0.5px; }
 .footer-brand p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 .footer-col { display: grid; gap: 10px; align-content: start; }
