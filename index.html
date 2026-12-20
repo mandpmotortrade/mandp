@@ -332,58 +332,6 @@
       document.getElementById('navLinks').classList.toggle('open');
     });
 
-    // Photo gallery per listing
-    const listingPhotos = {
-      'Mazda 2': ['img1','img2','img3','img4'].map(n => `stock/mazda2/${n}.jpg`),
-      'Vauxhall Astra 2011': ['img1','img2','img3','img4','img5','img6','img7'].map(n => `stock/astra2011/${n}.jpg`),
-      'Renault Megane': ['stock/megane/img1.jpg'],
-      'Vauxhall Astra': ['stock/astra/img1.jpg'],
-      'Vauxhall Corsa': ['stock/corsa/img1.jpg']
-    };
-    let lbList = [], lbIndex = 0, lbName = '';
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbCap = document.getElementById('lbCaption');
-
-    function openLb(name, idx) {
-      lbList = listingPhotos[name] || [];
-      if (!lbList.length) return;
-      lbName = name; lbIndex = idx || 0;
-      showLb();
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function showLb() {
-      lbImg.src = lbList[lbIndex];
-      lbCap.textContent = `${lbName} — ${lbIndex + 1} / ${lbList.length}`;
-    }
-    function closeLb() {
-      lb.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    document.querySelectorAll('.stock-img').forEach(el => {
-      el.style.cursor = 'zoom-in';
-      el.addEventListener('click', () => {
-        const name = el.closest('.stock-card').querySelector('h3').childNodes[0].textContent.trim();
-        openLb(name);
-      });
-    });
-    document.querySelectorAll('.thumb-strip img').forEach(img => {
-      img.addEventListener('click', () => {
-        openLb(img.closest('.thumb-strip').dataset.vehicle, parseInt(img.dataset.idx));
-      });
-    });
-    document.querySelector('.lb-close').onclick = closeLb;
-    document.querySelector('.lb-prev').onclick = () => { lbIndex = (lbIndex - 1 + lbList.length) % lbList.length; showLb(); };
-    document.querySelector('.lb-next').onclick = () => { lbIndex = (lbIndex + 1) % lbList.length; showLb(); };
-    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLb();
-      if (e.key === 'ArrowLeft') document.querySelector('.lb-prev').click();
-      if (e.key === 'ArrowRight') document.querySelector('.lb-next').click();
-    });
-
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
         const el = document.querySelector(a.getAttribute('href'));
