@@ -882,7 +882,18 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
   }
   .nav-links.open { display: flex; }
   .nav-links > a, .nav-links .nav-parent {
-    padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 15px 0;
+  }
+  .nav-links > a:not(.btn), .nav-links > .nav-dropdown {
+    background-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(232,85,31,0.15) 20%,
+      var(--accent) 50%,
+      rgba(232,85,31,0.15) 80%,
+      transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+    background-position: bottom;
   }
   .nav-links .nav-dropdown { display: block; }
   .nav-links .nav-parent { display: flex; width: 100%; }
