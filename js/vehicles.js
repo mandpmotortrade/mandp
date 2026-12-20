@@ -64,17 +64,10 @@ function renderVehicles(vehicles) {
 
     // On empty category pages, show real cards from categories that have stock
     if (pageType) {
-      const counts = {};
-      (window.__allVehicles || []).forEach(v => {
-        if (v.status !== 'sold' && v.type && v.type !== pageType && TYPE_LABELS[v.type]) {
-          counts[v.type] = (counts[v.type] || 0) + 1;
-        }
-      });
-      const rank = t => counts[t] || 0;
       const others = (window.__allVehicles || [])
         .filter(v => v.status !== 'sold' && v.type && v.type !== pageType && TYPE_LABELS[v.type])
-        .sort((a, b) => rank(b.type) - rank(a.type))
-        .slice(0, 6);
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 2);
       if (others.length) {
         const PAGE_FOR_TYPE = { Car: 'cars.html', Van: 'vans.html', Lorry: 'lorries.html', Caravan: 'caravans.html', Plant: 'plant.html' };
         stockGrid.innerHTML = `
