@@ -958,3 +958,14 @@ section + section::before {
   background: rgba(232,85,31,0.15);
   transform: translateY(-2px);
 }
+
+/* Mobile header email icon */
+.nav-mail { display: none; }
+@media (max-width: 800px) {
+  .nav-mail {
+    display: flex; align-items: center; justify-content: center;
+    color: #a5b4fc; padding: 8px; margin-right: 6px;
+    border: 1px solid rgba(129,140,248,0.4); border-radius: 10px;
+    background: rgba(129,140,248,0.12);
+  }
+}
