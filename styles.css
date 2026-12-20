@@ -25,7 +25,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.65; font-size: 17px;
@@ -74,7 +74,7 @@ body::after {
 .nav-links { display: flex; align-items: center; gap: 20px; }
 .nav-links a:not(.btn) {
   color: #fff; text-decoration: none;
-  font-family: "Archivo Black", "Inter", sans-serif;
+  font-family: "Archivo Black", "Manrope", sans-serif;
   font-size: 0.92rem; font-weight: 500;
   text-transform: uppercase; letter-spacing: 1px;
 }
@@ -96,7 +96,7 @@ body::after {
 .nav-dropdown { position: relative; }
 .nav-parent {
   color: #fff; text-decoration: none;
-  font-family: "Archivo Black", "Inter", sans-serif;
+  font-family: "Archivo Black", "Manrope", sans-serif;
   font-size: 0.92rem; font-weight: 500;
   text-transform: uppercase; letter-spacing: 1px;
   cursor: default;
@@ -121,7 +121,7 @@ body::after {
 .nav-dropdown:focus-within .dropdown-menu { display: flex; }
 .dropdown-menu a {
   color: var(--muted); text-decoration: none;
-  font-family: "Archivo Black", "Inter", sans-serif;
+  font-family: "Archivo Black", "Manrope", sans-serif;
   font-size: 0.82rem; font-weight: 500;
   text-transform: uppercase; letter-spacing: 1px;
   padding: 10px 14px; border-radius: 8px;
@@ -212,7 +212,7 @@ body::after {
   margin-bottom: 14px;
 }
 .hero h1 {
-  font-family: "Archivo Black", "Inter", sans-serif;
+  font-family: "Archivo Black", "Manrope", sans-serif;
   font-size: clamp(2.4rem, 5.5vw, 4rem);
   font-weight: 400; letter-spacing: 0.5px; line-height: 1.05;
   text-transform: uppercase;
@@ -302,7 +302,7 @@ body::after {
 .divider-long { width: 320px; height: 6px; }
 section { padding: 64px 0; }
 h2 {
-  font-family: "Archivo Black", "Inter", sans-serif;
+  font-family: "Archivo Black", "Manrope", sans-serif;
   font-size: clamp(1.9rem, 3.8vw, 2.6rem); font-weight: 400;
   letter-spacing: 0.5px; text-transform: uppercase;
   margin-bottom: 12px;
