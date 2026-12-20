@@ -905,3 +905,21 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
 
 /* Chips: slightly larger tap targets */
 .chip { padding: 6px 13px; }
+
+/* ---------- Section separators ---------- */
+section + section { position: relative; }
+section + section::before {
+  content: ''; position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 72vw); height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(232,85,31,0.15) 20%,
+    var(--accent) 50%,
+    rgba(232,85,31,0.15) 80%,
+    transparent 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 14px rgba(232,85,31,0.45);
+  opacity: 0.85;
+  pointer-events: none;
+}
