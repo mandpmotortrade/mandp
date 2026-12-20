@@ -722,7 +722,8 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
 .footer-bottom { padding-top: 24px; text-align: center; }
 .footer-bottom p { color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 700px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
 .nav-toggle {
