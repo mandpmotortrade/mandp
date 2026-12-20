@@ -11,6 +11,17 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #3a3f4a var(--bg-2); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb {
+  background: #3a3f4a; border-radius: 8px;
+  border: 2px solid var(--bg-2);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-corner { background: var(--bg-2); }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -406,14 +417,30 @@ a.contact-item:hover { border-color: var(--accent); }
   color: #fff;
 }
 .sf-select {
-  background: var(--card);
+  appearance: none; -webkit-appearance: none;
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8551f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
   border: 1px solid rgba(255,255,255,0.15);
-  color: var(--text);
-  padding: 9px 14px;
   border-radius: 10px;
+  color: var(--text);
+  padding: 9px 38px 9px 14px;
   font-size: 0.9rem;
   font-weight: 600;
   max-width: 100%;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.sf-select:hover { border-color: rgba(232,85,31,0.6); }
+.sf-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,85,31,0.2);
+}
+.sf-select option {
+  background: var(--card);
+  color: var(--text);
 }
 .stock { background: var(--bg-2); padding-top: 72px; }
 .stock-grid {
