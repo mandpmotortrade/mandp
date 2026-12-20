@@ -137,5 +137,17 @@
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
     });
   </script>
+  <script>
+    // Close mobile nav when a link is tapped or user taps outside
+    (function(){
+      const links = document.getElementById("navLinks");
+      const toggle = document.getElementById("navToggle");
+      if (!links || !toggle) return;
+      links.addEventListener("click", e => { if (e.target.closest("a")) links.classList.remove("open"); });
+      document.addEventListener("click", e => {
+        if (links.classList.contains("open") && !links.contains(e.target) && !toggle.contains(e.target)) links.classList.remove("open");
+      });
+    })();
+  </script>
 </body>
 </html>
