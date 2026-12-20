@@ -858,7 +858,7 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
 @media (max-width: 800px) {
   .hero .container, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .nav-toggle { display: block; }
-  .nav { position: relative; }
+  .nav { position: relative; justify-content: flex-start; }
   .brand {
     position: absolute; left: 50%; top: 50%;
     transform: translate(-50%, -50%);
@@ -877,7 +877,7 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
     flex-shrink: 0;
   }
   .nav-phone svg, .nav-wa svg, .nav-mail svg { width: 24px; height: 24px; }
-  .nav-toggle { margin-left: 6px; flex-shrink: 0; font-size: 1.6rem; padding: 8px 6px; }
+  .nav-toggle { margin-left: auto; flex-shrink: 0; font-size: 1.6rem; padding: 8px 6px; }
   .nav-phone {
     color: var(--accent);
     border: 1px solid rgba(232,85,31,0.4);
