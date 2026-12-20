@@ -857,6 +857,14 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
 @media (max-width: 800px) {
   .hero .container, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .nav-toggle { display: block; }
+  .nav { position: relative; }
+  .brand {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    flex-direction: column; align-items: center; gap: 3px;
+  }
+  .brand-logo { height: 34px; width: 34px; border-radius: 9px; }
+  .brand-name { font-size: 0.6rem; letter-spacing: 3px; }
   .nav-phone, .nav-wa, .nav-mail {
     display: flex; align-items: center; justify-content: center;
     padding: 9px; margin: 0 5px;
