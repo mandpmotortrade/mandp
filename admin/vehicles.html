@@ -733,7 +733,11 @@
             <input type="checkbox" id="isJustIn"> Just In
           </label>
           <label class="checkbox-label">
-            <input type="checkbox" id="hasPaperwork"> Full paperwork
+            <span>Full paperwork</span>
+            <select id="hasPaperwork" class="form-input" style="width:auto; padding:6px 10px;">
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
           </label>
         </div>
 
@@ -994,7 +998,7 @@
       
       document.getElementById('isFeatured').checked = vehicle.is_featured || false;
       document.getElementById('isJustIn').checked = vehicle.is_just_in || false;
-      document.getElementById('hasPaperwork').checked = vehicle.paperwork || false;
+      document.getElementById('hasPaperwork').value = vehicle.paperwork ? 'yes' : 'no';
 
       document.getElementById('modalTitle').textContent = 'Edit Vehicle';
       document.getElementById('submitBtn').textContent = 'Update Vehicle';
@@ -1032,7 +1036,7 @@
         specs: {},
         is_featured: document.getElementById('isFeatured').checked,
         is_just_in: document.getElementById('isJustIn').checked,
-        paperwork: document.getElementById('hasPaperwork').checked
+        paperwork: document.getElementById('hasPaperwork').value === 'yes'
       };
 
       let result;

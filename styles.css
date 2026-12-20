@@ -654,6 +654,10 @@ a.contact-item:hover { border-color: var(--accent); }
   background: rgba(234,179,8,0.15); border-color: rgba(234,179,8,0.45);
   color: #fde047;
 }
+.chip-paper-no {
+  background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.4);
+  color: #fca5a5;
+}
 .avail-badge { display: none; }
 .stock-foot {
   display: flex; align-items: center; justify-content: space-between;
