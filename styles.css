@@ -965,6 +965,7 @@ section + section::before {
 .nav-mail { display: none; }
 @media (max-width: 800px) {
   .nav-mail {
+    display: flex; align-items: center; justify-content: center;
     color: #a5b4fc;
     border: 1px solid rgba(129,140,248,0.4);
     background: rgba(129,140,248,0.12);
