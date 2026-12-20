@@ -58,26 +58,36 @@ function renderVehicles(vehicles) {
   window.__displayedVehicles = vehicles;
 
   if (!vehicles || vehicles.length === 0) {
-    let msg = pageLabel
+    const msg = pageLabel
       ? `No ${pageLabel.toLowerCase()} available at the moment.`
       : (hasActiveFilters ? 'No motors match your filters.' : 'No motors available at the moment.');
 
-    // Suggest categories that do have stock
-    let suggestHtml = '';
+    // On empty category pages, show real cards from categories that have stock
     if (pageType) {
-      const PAGE_FOR_TYPE = { Car: 'cars.html', Van: 'vans.html', Lorry: 'lorries.html', Caravan: 'caravans.html', Plant: 'plant.html' };
       const counts = {};
       (window.__allVehicles || []).forEach(v => {
-        if (v.status !== 'sold' && v.type && v.type !== pageType) counts[v.type] = (counts[v.type] || 0) + 1;
+        if (v.status !== 'sold' && v.type && v.type !== pageType && TYPE_LABELS[v.type]) {
+          counts[v.type] = (counts[v.type] || 0) + 1;
+        }
       });
-      const others = Object.keys(counts).filter(t => TYPE_LABELS[t]).sort((a, b) => counts[b] - counts[a]).slice(0, 3);
+      const rank = t => counts[t] || 0;
+      const others = (window.__allVehicles || [])
+        .filter(v => v.status !== 'sold' && v.type && v.type !== pageType && TYPE_LABELS[v.type])
+        .sort((a, b) => rank(b.type) - rank(a.type))
+        .slice(0, 6);
       if (others.length) {
-        suggestHtml = `<p class="stock-note" style="margin-top:16px;">How about these instead?</p>
-          <div class="stock-suggest">${others.map(t =>
-            `<a class="sf-pill" href="${PAGE_FOR_TYPE[t] || 'browse.html?type=' + encodeURIComponent(t)}">${TYPE_LABELS[t]} (${counts[t]})</a>`
-          ).join('')}</div>`;
+        window.__displayedVehicles = others;
+        stockGrid.innerHTML = `
+          <div class="stock-card" style="cursor:default;grid-column:1/-1;">
+            <div class="stock-body"><p>${msg} Check back soon — meanwhile, take a look at these:</p></div>
+          </div>
+        ` + others.map((v, i) => vehicleCardHtml(v, i)).join('');
+        return;
       }
-    } else if (hasActiveFilters) {
+    }
+
+    let suggestHtml = '';
+    if (hasActiveFilters && !pageType) {
       suggestHtml = `<p class="stock-note" style="margin-top:16px;"><button class="sf-pill sf-reset" type="button">Show all motors</button></p>`;
     }
 
@@ -92,7 +102,11 @@ function renderVehicles(vehicles) {
     return;
   }
 
-  stockGrid.innerHTML = vehicles.map(vehicle => {
+  stockGrid.innerHTML = vehicles.map((vehicle, vidx) => vehicleCardHtml(vehicle, vidx)).join('');
+}
+
+function vehicleCardHtml(vehicle, vidx) {
+
     const images = vehicle.images || [];
     const mainImage = images[0] || 'https://via.placeholder.com/400x250?text=No+Image';
     const thumbImages = images.slice(0, 5); // Show up to 5 thumbnails
@@ -163,7 +177,7 @@ function renderVehicles(vehicles) {
     }
 
     return `
-      <div class="stock-card ${isFeatured && !isSold ? 'featured' : ''} ${isSold ? 'sold' : ''}" data-vidx="${vehicles.indexOf(vehicle)}">
+      <div class="stock-card ${isFeatured && !isSold ? 'featured' : ''} ${isSold ? 'sold' : ''}" data-vidx="${vidx}">
         ${imageHtml}
         <div class="stock-body">
           <h3>${vehicle.title} ${isSold ? '<span class="sold-badge">SOLD</span>' : ''}</h3>
@@ -173,8 +187,8 @@ function renderVehicles(vehicles) {
         </div>
       </div>
     `;
-  }).join('');
 }
+
 
 // Initialize lightbox for thumbnails
 document.addEventListener('DOMContentLoaded', () => {
