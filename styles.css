@@ -657,6 +657,8 @@ a.contact-item:hover { border-color: var(--accent); }
   box-shadow: 0 4px 14px rgba(232,85,31,0.4);
 }
 .stock-note { margin-top: 32px; color: var(--muted); }
+.stock-suggest { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.stock-suggest a { text-decoration: none; }
 .stock-note a { color: var(--accent); }
 
 /* Sell form */

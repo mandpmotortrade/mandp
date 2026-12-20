@@ -17,7 +17,6 @@ async function loadVehicles() {
       if (h) h.textContent = `${pageLabel} For Sale`;
     }
     let url = `${SUPABASE_URL}/rest/v1/vehicles?order=is_featured.desc,created_at.desc`;
-    if (pageType) url += `&type=eq.${encodeURIComponent(pageType)}`;
     const response = await fetch(url, {
       headers: {
         'apikey': SUPABASE_ANON_KEY,
@@ -48,7 +47,9 @@ function renderVehicles(vehicles) {
   const statusFilter = activePill ? activePill.dataset.status : 'all';
   const typeSelect = document.getElementById('stockTypeFilter');
   const typeFilter = typeSelect ? typeSelect.value : 'all';
+  const hasActiveFilters = statusFilter !== 'all' || typeFilter !== 'all';
   vehicles = vehicles.filter(v =>
+    (!pageType || v.type === pageType) &&
     (statusFilter === 'all' || v.status === statusFilter) &&
     (typeFilter === 'all' || v.type === typeFilter)
   );
@@ -57,10 +58,34 @@ function renderVehicles(vehicles) {
   window.__displayedVehicles = vehicles;
 
   if (!vehicles || vehicles.length === 0) {
+    let msg = pageLabel
+      ? `No ${pageLabel.toLowerCase()} available at the moment.`
+      : (hasActiveFilters ? 'No motors match your filters.' : 'No motors available at the moment.');
+
+    // Suggest categories that do have stock
+    let suggestHtml = '';
+    if (pageType) {
+      const PAGE_FOR_TYPE = { Car: 'cars.html', Van: 'vans.html', Lorry: 'lorries.html', Caravan: 'caravans.html', Plant: 'plant.html' };
+      const counts = {};
+      (window.__allVehicles || []).forEach(v => {
+        if (v.status !== 'sold' && v.type && v.type !== pageType) counts[v.type] = (counts[v.type] || 0) + 1;
+      });
+      const others = Object.keys(counts).filter(t => TYPE_LABELS[t]).sort((a, b) => counts[b] - counts[a]).slice(0, 3);
+      if (others.length) {
+        suggestHtml = `<p class="stock-note" style="margin-top:16px;">How about these instead?</p>
+          <div class="stock-suggest">${others.map(t =>
+            `<a class="sf-pill" href="${PAGE_FOR_TYPE[t] || 'browse.html?type=' + encodeURIComponent(t)}">${TYPE_LABELS[t]} (${counts[t]})</a>`
+          ).join('')}</div>`;
+      }
+    } else if (hasActiveFilters) {
+      suggestHtml = `<p class="stock-note" style="margin-top:16px;"><button class="sf-pill sf-reset" type="button">Show all motors</button></p>`;
+    }
+
     stockGrid.innerHTML = `
-      <div class="stock-card">
+      <div class="stock-card" style="cursor:default;">
         <div class="stock-body">
-          <p>${pageLabel ? `No ${pageLabel.toLowerCase()} available at the moment. Check back soon!` : 'No vehicles available at the moment. Check back soon!'}</p>
+          <p>${msg} Check back soon — we restock regularly.</p>
+          ${suggestHtml}
         </div>
       </div>
     `;
@@ -170,6 +195,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.__allVehicles) renderVehicles(window.__allVehicles);
     });
   }
+
+  // "Show all motors" reset button inside empty state (delegated — grid re-renders)
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.sf-reset')) return;
+    document.querySelectorAll('#stockFilters .sf-pill').forEach(p => p.classList.remove('active'));
+    const all = document.querySelector('#stockFilters .sf-pill[data-status="all"]');
+    if (all) all.classList.add('active');
+    const sel = document.getElementById('stockTypeFilter');
+    if (sel) sel.value = 'all';
+    if (window.__allVehicles) renderVehicles(window.__allVehicles);
+  });
 
   // Lightbox functionality
   const lightbox = document.getElementById('lightbox');
