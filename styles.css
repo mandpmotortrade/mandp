@@ -307,6 +307,7 @@ h2 {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px; margin-top: 40px;
 }
+a.card { text-decoration: none; color: inherit; cursor: pointer; }
 .card {
   position: relative;
   background-color: var(--card);
