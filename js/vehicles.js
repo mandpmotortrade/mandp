@@ -12,7 +12,7 @@ async function loadVehicles() {
   try {
     if (typeof loadSiteSettings === 'function') await loadSiteSettings();
     if (pageLabel) {
-      document.title = `${pageLabel} For Sale — M&P Motor Trade`;
+      document.title = `${pageLabel} For Sale | M&P Motor Trade`;
       const h = document.getElementById('pageTitle');
       if (h) h.textContent = `${pageLabel} For Sale`;
     }
@@ -72,7 +72,7 @@ function renderVehicles(vehicles) {
         const PAGE_FOR_TYPE = { Car: 'cars.html', Van: 'vans.html', Lorry: 'lorries.html', Caravan: 'caravans.html', Plant: 'plant.html' };
         stockGrid.innerHTML = `
           <div class="stock-card" style="cursor:default;grid-column:1/-1;">
-            <div class="stock-body"><p>${msg} Check back soon — meanwhile, take a look at these:</p></div>
+            <div class="stock-body"><p>${msg} Check back soon. Meanwhile, take a look at these:</p></div>
           </div>
           <div class="stock-thumbs" style="grid-column:1/-1;">
             ${others.map(v => `
@@ -99,7 +99,7 @@ function renderVehicles(vehicles) {
     stockGrid.innerHTML = `
       <div class="stock-card" style="cursor:default;">
         <div class="stock-body">
-          <p>${msg} Check back soon — we restock regularly.</p>
+          <p>${msg} Check back soon, we restock regularly.</p>
           ${suggestHtml}
         </div>
       </div>
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function showLightbox(src, caption) {
     lbImg.src = src;
     lbImg.alt = caption;
-    lbCaption.textContent = currentImages.length > 1 ? `${caption} — 1 / ${currentImages.length}` : caption;
+    lbCaption.textContent = currentImages.length > 1 ? `${caption} (1 / ${currentImages.length})` : caption;
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -284,13 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('.lb-prev').addEventListener('click', () => {
     currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
     lbImg.src = currentImages[currentIndex];
-    lbCaption.textContent = `${lbImg.alt} — ${currentIndex + 1} / ${currentImages.length}`;
+    lbCaption.textContent = `${lbImg.alt} (${currentIndex + 1} / ${currentImages.length})`;
   });
 
   document.querySelector('.lb-next').addEventListener('click', () => {
     currentIndex = (currentIndex + 1) % currentImages.length;
     lbImg.src = currentImages[currentIndex];
-    lbCaption.textContent = `${lbImg.alt} — ${currentIndex + 1} / ${currentImages.length}`;
+    lbCaption.textContent = `${lbImg.alt} (${currentIndex + 1} / ${currentImages.length})`;
   });
 
   lightbox.addEventListener('click', (e) => {
