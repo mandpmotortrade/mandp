@@ -843,11 +843,13 @@ footer { padding: 56px 0 28px; border-top: 1px solid rgba(255,255,255,0.06); }
 @media (max-width: 800px) {
   .hero .container, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .nav-toggle { display: block; }
-  .nav-phone, .nav-wa {
+  .nav-phone, .nav-wa, .nav-mail {
     display: flex; align-items: center; justify-content: center;
-    padding: 8px; margin-right: 6px;
+    padding: 9px; margin: 0 5px;
     border-radius: 10px;
+    flex-shrink: 0;
   }
+  .nav-toggle { margin-left: 6px; flex-shrink: 0; }
   .nav-phone {
     color: var(--accent);
     border: 1px solid rgba(232,85,31,0.4);
@@ -963,9 +965,8 @@ section + section::before {
 .nav-mail { display: none; }
 @media (max-width: 800px) {
   .nav-mail {
-    display: flex; align-items: center; justify-content: center;
-    color: #a5b4fc; padding: 8px; margin-right: 6px;
-    border: 1px solid rgba(129,140,248,0.4); border-radius: 10px;
+    color: #a5b4fc;
+    border: 1px solid rgba(129,140,248,0.4);
     background: rgba(129,140,248,0.12);
   }
 }
