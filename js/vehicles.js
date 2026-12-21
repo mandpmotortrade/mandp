@@ -128,6 +128,7 @@ function vehicleCardHtml(vehicle, vidx) {
     if (vehicle.mileage) specChips += `<span class="chip chip-miles">${vehicle.mileage.toLocaleString()} miles</span>`;
     if (vehicle.year) specChips += `<span class="chip chip-year">${vehicle.year}</span>`;
     if (vehicle.condition) specChips += `<span class="chip chip-cond">${vehicle.condition}</span>`;
+    if (vehicle.transmission) specChips += `<span class="chip chip-trans">${vehicle.transmission}</span>`;
     specChips += vehicle.logbook
       ? `<span class="chip chip-paper">✓ Logbook</span>`
       : `<span class="chip chip-paper-no">✕ Logbook</span>`;

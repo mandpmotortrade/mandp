@@ -720,6 +720,14 @@
               <option value="Poor">Poor</option>
             </select>
           </div>
+          <div class="form-group">
+            <label>Transmission</label>
+            <select id="transmission">
+              <option value="">Select...</option>
+              <option value="Manual">Manual</option>
+              <option value="Automatic">Automatic</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
@@ -876,7 +884,7 @@
             <div class="vehicle-card-body">
               <h3>${vehicle.title}</h3>
               <div class="vehicle-card-meta">
-                ${vehicle.type} | ${vehicle.year || 'N/A'} | ${vehicle.mileage ? vehicle.mileage.toLocaleString() + ' miles' : 'N/A'}
+                ${vehicle.type} | ${vehicle.year || 'N/A'} | ${vehicle.mileage ? vehicle.mileage.toLocaleString() + ' miles' : 'N/A'}${vehicle.transmission ? ' | ' + vehicle.transmission : ''}
               </div>
               <div class="vehicle-card-badges">
                 ${statusBadge}${featuredBadge}${justInBadge}
@@ -1013,6 +1021,7 @@
       document.getElementById('status').value = vehicle.status;
       document.getElementById('description').value = vehicle.description || '';
       document.getElementById('condition').value = vehicle.condition || '';
+      document.getElementById('transmission').value = vehicle.transmission || '';
       
       // Handle images
       imageUrls = vehicle.images || [];
@@ -1065,6 +1074,7 @@
         status: document.getElementById('status').value,
         description: document.getElementById('description').value,
         condition: document.getElementById('condition').value,
+        transmission: document.getElementById('transmission').value || null,
         images: imageUrls,
         specs: {},
         is_featured: document.getElementById('isFeatured').checked,
