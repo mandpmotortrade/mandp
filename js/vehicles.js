@@ -53,8 +53,10 @@ function renderVehicles(vehicles) {
     (statusFilter === 'all' || v.status === statusFilter) &&
     (typeFilter === 'all' || v.type === typeFilter)
   );
-  // Available first, then sold (keeps featured/newest order within each group)
-  vehicles.sort((a, b) => (a.status === b.status ? 0 : a.status === 'available' ? -1 : 1));
+  // Available first (featured/newest order), sold shuffled randomly at the bottom
+  const available = vehicles.filter(v => v.status !== 'sold');
+  const sold = vehicles.filter(v => v.status === 'sold').sort(() => Math.random() - 0.5);
+  vehicles = [...available, ...sold];
   window.__displayedVehicles = vehicles;
 
   if (!vehicles || vehicles.length === 0) {
