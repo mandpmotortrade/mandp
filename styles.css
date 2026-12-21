@@ -611,7 +611,7 @@ a.contact-item:hover { border-color: var(--accent); }
   color: transparent;
 }
 .review-card p {
-  color: var(--text); font-size: 1rem; line-height: 1.6; flex: 1;
+  color: var(--text); font-size: 1rem; font-weight: 600; line-height: 1.6; flex: 1;
 }
 .review-meta {
   display: flex; flex-direction: column; gap: 2px;
