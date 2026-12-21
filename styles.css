@@ -604,6 +604,12 @@ a.contact-item:hover { border-color: var(--accent); }
 }
 .review-card:hover { transform: translateY(-4px); border-color: rgba(232,85,31,0.4); }
 .review-stars { color: #f5b301; font-size: 1rem; letter-spacing: 3px; }
+.review-stars .half-star {
+  background: linear-gradient(90deg, #f5b301 50%, rgba(245,179,1,0.2) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 .review-card p {
   color: var(--text); font-size: 1rem; line-height: 1.6; flex: 1;
 }
