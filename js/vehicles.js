@@ -197,9 +197,10 @@ function vehicleCardHtml(vehicle, vidx) {
         ${imageHtml}
         <div class="stock-body">
           <h3>${vehicle.title} ${isSold ? '<span class="sold-badge">SOLD</span>' : ''}</h3>
+          ${isSold ? '' : `
           ${vehicle.description ? `<p>${vehicle.description}</p>` : ''}
           <div class="spec-chips">${specChips}</div>
-          ${footerHtml}
+          ${footerHtml}`}
         </div>
       </div>
     `;
