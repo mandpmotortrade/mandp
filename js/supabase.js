@@ -227,3 +227,30 @@ document.addEventListener('DOMContentLoaded', () => window.initReveals(document)
     spawn();
   }
 })();
+
+// Mistletoe corner decoration — always shown (static for reduced motion)
+(function () {
+  const deco = document.createElement('div');
+  deco.id = 'mistletoe-deco';
+  deco.setAttribute('aria-hidden', 'true');
+  deco.innerHTML = `<svg viewBox="0 0 120 150" width="130" height="163">
+    <path d="M60 140 C58 110, 62 80, 60 40" stroke="#5a4632" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M60 60 C40 55, 28 60, 20 72 C36 76, 50 70, 60 60 Z" fill="#2e7d46"/>
+    <path d="M60 60 C80 55, 92 60, 100 72 C84 76, 70 70, 60 60 Z" fill="#35915a"/>
+    <path d="M60 90 C42 86, 32 92, 26 104 C40 107, 52 101, 60 90 Z" fill="#2e7d46"/>
+    <path d="M60 90 C78 86, 88 92, 94 104 C80 107, 68 101, 60 90 Z" fill="#3aa564"/>
+    <path d="M60 118 C46 114, 38 120, 33 130 C45 133, 55 128, 60 118 Z" fill="#2e7d46"/>
+    <path d="M60 118 C74 114, 82 120, 87 130 C75 133, 65 128, 60 118 Z" fill="#35915a"/>
+    <circle cx="34" cy="76" r="5" fill="#fff"/><circle cx="86" cy="76" r="5" fill="#fff"/>
+    <circle cx="28" cy="106" r="5" fill="#fff"/><circle cx="92" cy="106" r="5" fill="#fff"/>
+    <circle cx="38" cy="132" r="4.5" fill="#fff"/><circle cx="82" cy="132" r="4.5" fill="#fff"/>
+    <circle cx="60" cy="140" r="4" fill="#fff"/>
+    <circle cx="60" cy="30" r="4" fill="#fff"/><circle cx="52" cy="36" r="4" fill="#fff"/><circle cx="68" cy="36" r="4" fill="#fff"/>
+  </svg>`;
+  const mount = () => document.body.appendChild(deco);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();

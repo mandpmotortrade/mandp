@@ -1105,3 +1105,22 @@ body { animation: page-fade-in 0.45s ease both; }
 @media (prefers-reduced-motion: reduce) {
   #snowfall { display: none; }
 }
+
+/* Mistletoe corner decoration */
+#mistletoe-deco {
+  position: fixed; top: 86px; right: 22px; z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+  animation: mistletoe-sway 6s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+@keyframes mistletoe-sway {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+@media (max-width: 800px) {
+  #mistletoe-deco { width: 90px; height: auto; right: 10px; top: 78px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mistletoe-deco { animation: none; }
+}
