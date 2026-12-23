@@ -458,7 +458,14 @@ a.contact-item:hover { border-color: var(--accent); }
   background: var(--card);
   color: var(--text);
 }
-.stock { background: var(--bg-2); padding-top: 72px; }
+.stock {
+  background:
+    radial-gradient(55% 45% at 12% 0%, rgba(232,85,31,0.09), transparent 65%),
+    radial-gradient(45% 40% at 88% 100%, rgba(232,85,31,0.07), transparent 65%),
+    radial-gradient(35% 30% at 50% 50%, rgba(232,85,31,0.04), transparent 70%),
+    linear-gradient(180deg, #101319 0%, var(--bg-2) 55%, #14171b 100%);
+  padding-top: 72px;
+}
 .stock-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
