@@ -1106,6 +1106,15 @@
       }
 
       if (result) {
+        // Email stock-alert subscribers (new listing, or sold → available)
+        const wasSold = vehicleId && vehicles.find(v => v.id == vehicleId && v.status !== 'available');
+        if (vehicleData.status === 'available' && (!vehicleId || wasSold)) {
+          fetch('/api/stock-alert', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ vehicle_type: vehicleData.type, title: vehicleData.title })
+          }).catch(() => {});
+        }
         closeModal();
         loadVehicles();
       } else {

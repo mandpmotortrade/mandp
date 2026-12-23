@@ -1146,3 +1146,22 @@ section + section::before {
 .btn-whatsapp { filter: drop-shadow(0 8px 18px rgba(37,211,102,0.3)); }
 .btn-ghost { filter: drop-shadow(0 6px 14px rgba(232,85,31,0.25)); }
 .btn-whatsapp:hover { filter: brightness(1.1) drop-shadow(0 8px 18px rgba(37,211,102,0.3)); }
+
+/* Stock notification form */
+.notify-form {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(232,85,31,0.25);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.notify-text { margin: 0; font-weight: 600; color: var(--text); }
+.notify-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.notify-row input {
+  flex: 1; min-width: 200px;
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 12px 14px; color: var(--text);
+  font-size: 0.95rem; font-family: inherit;
+}
+.notify-row input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,85,31,0.2); }
+.notify-msg { margin: 0; font-size: 0.85rem; min-height: 1em; }

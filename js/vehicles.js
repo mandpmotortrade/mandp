@@ -88,8 +88,10 @@ function renderVehicles(vehicles) {
               </a>
             `).join('')}
           </div>
+          ${notifyFormHtml()}
         `;
         if (window.initReveals) window.initReveals(stockGrid);
+        bindNotifyForm();
         return;
       }
     }
@@ -106,13 +108,67 @@ function renderVehicles(vehicles) {
           ${suggestHtml}
         </div>
       </div>
+      ${notifyFormHtml()}
     `;
     if (window.initReveals) window.initReveals(stockGrid);
+    bindNotifyForm();
     return;
   }
 
   stockGrid.innerHTML = vehicles.map((vehicle, vidx) => vehicleCardHtml(vehicle, vidx)).join('');
   if (window.initReveals) window.initReveals(stockGrid);
+}
+
+// Stock notification signup (empty states)
+function notifyFormHtml() {
+  const label = pageType ? (TYPE_LABELS[pageType] || pageType) : 'new motors';
+  return `
+    <form class="notify-form" id="notifyForm" style="grid-column:1/-1;">
+      <p class="notify-text">Get an email when new ${label.toLowerCase()} land:</p>
+      <div class="notify-row">
+        <input type="email" id="notifyEmail" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-small btn-orange">Notify Me</button>
+      </div>
+      <p class="notify-msg" id="notifyMsg"></p>
+    </form>`;
+}
+
+function bindNotifyForm() {
+  const form = document.getElementById('notifyForm');
+  if (!form) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('notifyEmail').value.trim();
+    const msg = document.getElementById('notifyMsg');
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/stock_notifications`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ email, vehicle_type: pageType || 'all' })
+      });
+      if (res.ok) {
+        msg.textContent = "You're on the list — we'll email you when matching stock arrives.";
+        msg.style.color = '#4ade80';
+        form.reset();
+      } else if (res.status === 409) {
+        msg.textContent = "You're already on the list for this — we'll let you know.";
+        msg.style.color = '#4ade80';
+      } else {
+        throw new Error('subscribe failed');
+      }
+    } catch (err) {
+      msg.textContent = 'Something went wrong — try WhatsApp us instead.';
+      msg.style.color = '#f87171';
+    }
+    btn.disabled = false;
+  });
 }
 
 function vehicleCardHtml(vehicle, vidx) {
