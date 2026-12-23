@@ -1131,3 +1131,36 @@ body { animation: page-fade-in 0.45s ease both; }
   background-clip: text;
   color: transparent;
 }
+
+/* ---------- Bad boy angular edges ---------- */
+/* Vehicle cards: chamfered bottom corners (corner badges stay intact) */
+.stock-card {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px));
+  border-radius: 0;
+  filter: drop-shadow(0 14px 26px rgba(0,0,0,0.4));
+}
+.stock-card:not(.sold):hover { filter: drop-shadow(0 18px 32px rgba(232,85,31,0.22)); }
+/* Service & review cards: aggressive cut top-left + bottom-right */
+.card, .review-card {
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  border-radius: 0;
+}
+/* Buttons: angled top-right corner */
+.btn {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  border-radius: 0;
+}
+/* Skewed section separator lines */
+section + section::before {
+  transform: translateX(-50%) skewX(-14deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stock-card, .stock-card:hover { filter: none; }
+}
+
+/* Preserve button glows after clip-path */
+.btn { filter: drop-shadow(0 8px 18px rgba(37,211,102,0.35)); }
+.btn-orange { filter: drop-shadow(0 8px 18px rgba(232,85,31,0.4)); }
+.btn-whatsapp { filter: drop-shadow(0 8px 18px rgba(37,211,102,0.3)); }
+.btn-ghost { filter: drop-shadow(0 6px 14px rgba(232,85,31,0.25)); }
+.btn-whatsapp:hover { filter: brightness(1.1) drop-shadow(0 8px 18px rgba(37,211,102,0.3)); }
