@@ -14,7 +14,7 @@ async function loadVehicles() {
     if (pageLabel) {
       document.title = `${pageLabel} For Sale | M&P Motor Trade`;
       const h = document.getElementById('pageTitle');
-      if (h) h.textContent = `${pageLabel} For Sale`;
+      if (h) h.innerHTML = `${pageLabel} <span class="accent-word">For Sale</span>`;
     }
     let url = `${SUPABASE_URL}/rest/v1/vehicles?order=is_featured.desc,created_at.desc`;
     const response = await fetch(url, {

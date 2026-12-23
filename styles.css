@@ -1124,3 +1124,10 @@ body { animation: page-fade-in 0.45s ease both; }
 @media (prefers-reduced-motion: reduce) {
   #mistletoe-deco { animation: none; }
 }
+
+.accent-word {
+  background: linear-gradient(90deg, var(--accent), #f5844f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
