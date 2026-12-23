@@ -186,8 +186,6 @@ document.addEventListener('DOMContentLoaded', () => window.initReveals(document)
     <line x1="38" y1="38" x2="46" y2="30" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
 
-  const MISTLETOE_SVG = '🍒🍃🍃';
-
   function spawn() {
     const layer = document.createElement('div');
     layer.id = 'snowfall';
@@ -218,18 +216,6 @@ document.addEventListener('DOMContentLoaded', () => window.initReveals(document)
       m.style.animationDuration = (30 + Math.random() * 20) + 's';
       m.style.animationDelay = (-Math.random() * 50) + 's';
       layer.appendChild(m);
-    }
-
-    // Mistletoe sprigs — a few, mid-size, mid-speed
-    for (let i = 0; i < 5; i++) {
-      const t = document.createElement('div');
-      t.className = 'mistletoe-wrap';
-      t.innerHTML = `<span style='font-size:30px'>${MISTLETOE_SVG}</span>`;
-      t.style.left = (3 + Math.random() * 94) + 'vw';
-      t.style.opacity = (0.45 + Math.random() * 0.35).toFixed(2);
-      t.style.animationDuration = (24 + Math.random() * 18) + 's';
-      t.style.animationDelay = (-Math.random() * 45) + 's';
-      layer.appendChild(t);
     }
 
     document.body.appendChild(layer);

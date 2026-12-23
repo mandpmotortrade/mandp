@@ -1105,8 +1105,3 @@ body { animation: page-fade-in 0.45s ease both; }
 @media (prefers-reduced-motion: reduce) {
   #snowfall { display: none; }
 }
-.mistletoe-wrap {
-  position: absolute; top: -60px;
-  animation: snow-fall linear infinite;
-}
-.mistletoe-wrap > span { animation: snow-sway 5s ease-in-out infinite alternate; display: block; }
