@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => window.initReveals(document)
     <line x1="38" y1="38" x2="46" y2="30" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
 
-  const MISTLETOE_SVG = '🌿';
+  const MISTLETOE_SVG = '🍒🍃🍃';
 
   function spawn() {
     const layer = document.createElement('div');
