@@ -186,15 +186,7 @@ document.addEventListener('DOMContentLoaded', () => window.initReveals(document)
     <line x1="38" y1="38" x2="46" y2="30" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
 
-  const MISTLETOE_SVG = `<svg viewBox="0 0 40 48" width="34" height="41" aria-hidden="true">
-    <path d="M20 4 C10 10, 6 20, 8 30 C10 40, 16 44, 20 46 C24 44, 30 40, 32 30 C34 20, 30 10, 20 4 Z" fill="#2e7d46"/>
-    <path d="M20 8 C14 14, 12 22, 14 30" stroke="#1e5c30" stroke-width="1.5" fill="none"/>
-    <circle cx="15" cy="18" r="2.4" fill="#fff"/>
-    <circle cx="25" cy="16" r="2.4" fill="#fff"/>
-    <circle cx="20" cy="28" r="2.4" fill="#fff"/>
-    <circle cx="13" cy="34" r="2" fill="#fff"/>
-    <circle cx="27" cy="33" r="2" fill="#fff"/>
-  </svg>`;
+  const MISTLETOE_SVG = '🌿';
 
   function spawn() {
     const layer = document.createElement('div');
@@ -232,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => window.initReveals(document)
     for (let i = 0; i < 5; i++) {
       const t = document.createElement('div');
       t.className = 'mistletoe-wrap';
-      t.innerHTML = MISTLETOE_SVG;
+      t.innerHTML = `<span style='font-size:30px'>${MISTLETOE_SVG}</span>`;
       t.style.left = (3 + Math.random() * 94) + 'vw';
       t.style.opacity = (0.45 + Math.random() * 0.35).toFixed(2);
       t.style.animationDuration = (24 + Math.random() * 18) + 's';
