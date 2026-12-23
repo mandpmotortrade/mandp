@@ -1068,3 +1068,31 @@ body { animation: page-fade-in 0.45s ease both; }
   .nav-links a:not(.btn) { font-size: 0.85rem; }
   .nav-parent, .dropdown-menu a { font-size: 0.8rem; }
 }
+
+/* ---------- Snowfall ---------- */
+#snowfall { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.snowflake {
+  position: absolute; top: -40px;
+  color: #fff; opacity: 0.85;
+  animation: snow-fall linear infinite;
+  text-shadow: 0 0 6px rgba(255,255,255,0.5);
+}
+@keyframes snow-fall {
+  0%   { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  25%  { transform: translate3d(3vw, 25vh, 0) rotate(90deg); }
+  50%  { transform: translate3d(-2vw, 55vh, 0) rotate(200deg); }
+  75%  { transform: translate3d(2.5vw, 80vh, 0) rotate(300deg); }
+  100% { transform: translate3d(-1vw, 112vh, 0) rotate(420deg); }
+}
+.snowman-wrap {
+  position: absolute; top: -80px;
+  animation: snow-fall linear infinite;
+}
+.snowman-wrap svg { animation: snow-sway 4s ease-in-out infinite alternate; display: block; }
+@keyframes snow-sway {
+  from { transform: translateX(-14px) rotate(-6deg); }
+  to   { transform: translateX(14px) rotate(6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #snowfall { display: none; }
+}

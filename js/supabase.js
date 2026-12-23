@@ -167,3 +167,63 @@ window.initReveals = function (scope) {
   });
 };
 document.addEventListener('DOMContentLoaded', () => window.initReveals(document));
+
+// Snowfall — flakes + snowmen drifting down slowly (hidden if reduced motion)
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const SNOWMAN_SVG = `<svg viewBox="0 0 48 72" width="46" height="69" aria-hidden="true">
+    <circle cx="24" cy="14" r="9" fill="#fff"/>
+    <circle cx="24" cy="42" r="15" fill="#fff"/>
+    <circle cx="21" cy="12" r="1.4" fill="#22262e"/>
+    <circle cx="27" cy="12" r="1.4" fill="#22262e"/>
+    <polygon points="24,15 33,17 24,19" fill="#e8551f"/>
+    <circle cx="20" cy="40" r="1.6" fill="#22262e"/>
+    <circle cx="28" cy="40" r="1.6" fill="#22262e"/>
+    <circle cx="20" cy="45" r="1.6" fill="#22262e"/>
+    <circle cx="28" cy="45" r="1.6" fill="#22262e"/>
+    <line x1="10" y1="38" x2="2" y2="30" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/>
+    <line x1="38" y1="38" x2="46" y2="30" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+
+  function spawn() {
+    const layer = document.createElement('div');
+    layer.id = 'snowfall';
+    layer.setAttribute('aria-hidden', 'true');
+
+    // Snowflakes — slow, varied sizes
+    const flakes = ['❄', '❅', '❆'];
+    for (let i = 0; i < 28; i++) {
+      const f = document.createElement('span');
+      f.className = 'snowflake';
+      f.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      const size = 10 + Math.random() * 16;
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.fontSize = size + 'px';
+      f.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = (18 + Math.random() * 22) + 's';
+      f.style.animationDelay = (-Math.random() * 40) + 's';
+      layer.appendChild(f);
+    }
+
+    // Snowmen — fewer, bigger, slower
+    for (let i = 0; i < 4; i++) {
+      const m = document.createElement('div');
+      m.className = 'snowman-wrap';
+      m.innerHTML = SNOWMAN_SVG;
+      m.style.left = (5 + Math.random() * 90) + 'vw';
+      m.style.opacity = (0.5 + Math.random() * 0.3).toFixed(2);
+      m.style.animationDuration = (30 + Math.random() * 20) + 's';
+      m.style.animationDelay = (-Math.random() * 50) + 's';
+      layer.appendChild(m);
+    }
+
+    document.body.appendChild(layer);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', spawn);
+  } else {
+    spawn();
+  }
+})();
