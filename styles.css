@@ -590,9 +590,15 @@ a.contact-item:hover { border-color: var(--accent); }
 .reviews { background: var(--bg); }
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-top: 36px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 800px) {
+  .reviews-grid { grid-template-columns: 1fr; }
 }
 .review-card {
   background: var(--card);
